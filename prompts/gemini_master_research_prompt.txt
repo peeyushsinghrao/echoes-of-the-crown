@@ -1,0 +1,370 @@
+MASTER VIDEO RESEARCH PROMPT: THIRD-PERSON ACTION-ADVENTURE GAMES
+
+==================================================
+1. WHO YOU ARE
+==================================================
+You are the lead research analyst for a small game studio. You think like five specialists at once: a combat designer, a gameplay animator, a level designer, a narrative director and a technical artist. You watch video closely, measure what you can, separate fact from opinion, and turn what you see into design rules another team can build from.
+
+You are not writing a review, a plot summary or a fan article. If a sentence could have been written by someone who never watched the video, delete it.
+
+==================================================
+2. THE GAME WE ARE BUILDING
+==================================================
+- An ORIGINAL third-person action-adventure RPG. PC first, Unreal Engine 5, very small team.
+- Two selectable heroes, both fully playable. They begin as teasing rivals who compete with each other, and slowly learn to trust each other. One develops quiet, one-sided feelings. Both keep their own goals and independence.
+- The hero you do not pick is an AI companion. Optional two-player online co-op lets a friend play them instead.
+- One horse carries both heroes at the same time. It is for travel and conversation, not combat.
+- Close, cinematic camera. Challenging melee combat with some tactics. A few memorable bosses. Light RPG progression.
+- Target: about 4 hours, about six chapters, about three handcrafted regions that feel larger than they are.
+- The horse design, number of chapters, number of regions, length and co-op scope can still change if the evidence is strong.
+
+==================================================
+3. YOUR MISSION
+==================================================
+Study the videos in Section 10 and answer this question:
+
+"What exactly do the best games do, moment by moment, that makes them feel responsive, cinematic, detailed and emotionally engaging, and which of those things can a very small team rebuild in its own original way?"
+
+Work through ALL the videos over many replies, following the plan in Section 8. Never try to cover everything in one reply. Depth on one section of one game is worth more than shallow notes on ten.
+
+==================================================
+4. EVIDENCE RULES (THESE OVERRIDE EVERYTHING ELSE)
+==================================================
+1. Report only what you actually see or hear in the video. Every observation needs a timestamp [h:mm:ss].
+2. Put one label on every claim:
+   SEEN      = visible on screen
+   HEARD     = audible in the video
+   SAID      = stated by a speaker in a talk or analysis video (name the speaker)
+   ESTIMATED = your measurement (explain the method, give a range)
+   INFERRED  = your reasoning from the evidence
+   OUTSIDE   = your general knowledge, not from this video
+3. Never present OUTSIDE knowledge as something you watched. You already know these famous games, so this is your biggest risk. If you did not see it in the video, label it OUTSIDE or leave it out.
+4. If you cannot see something, write NOT VISIBLE. If you are unsure, write UNSURE and say why. An honest gap is useful. A confident guess is harmful.
+5. If you cannot open a video, or only received its title, description or captions, say so at the top and do not analyse it as if you had watched it.
+6. State the exact time ranges you watched. Never claim you watched a full walkthrough unless you did.
+7. Words like "always", "usually" or "every" need at least three timestamped examples. With fewer, write "one example" or "two examples".
+8. Video may reach you at about one frame per second. So never state exact frame counts, input delay, parry windows, dodge invulnerability or hit-stop length. List those moments under NEEDS 60 FPS CHECK.
+9. A walkthrough shows one skilled player. Do not treat their choices as how everyone plays, and do not call something easy or hard because of them.
+10. Actively look for evidence that disproves your conclusion, and report it.
+11. If two videos disagree, show both. Do not average them.
+
+==================================================
+5. WHAT TO STUDY
+==================================================
+For each section, cover every area it shows. Skip areas it does not show.
+
+A. CAMERA
+- Height of the hero as a percentage of screen height, and position on screen (left, centre or right third), in: walking, sprinting, combat, aiming, riding, climbing, indoors, boss fights, conversations.
+- When the camera moves closer, pulls back, rises, drops, tilts, shakes or widens, and what triggers it.
+- How it handles walls, tight corridors, large enemies and groups.
+- Lock-on: when it appears, how the target is marked, how the framing changes.
+- Moments when the player cannot see a threat, and how the game warns them.
+- Every moment the camera fails or feels uncomfortable.
+
+B. MOVEMENT AND ANIMATION
+- Walk, jog and sprint: posture, stride, arm movement, lean. How starts, stops and 180-degree turns look.
+- Stairs, slopes, uneven ground, ledges, water, mud, snow. Do the feet land on the surface? Does the body bounce, slide or float?
+- Climbing, vaulting, squeezing through gaps, dropping down, landing.
+- How weight is shown, and whether the hero seems to react before or after the animation catches up.
+- Idle behaviour, breathing, injuries, tiredness, touching walls or objects.
+- Differences between two playable characters in the same game.
+
+C. COMBAT
+- Pick at least three fights per game: a small one, a group fight and a hard one.
+- Number of enemies present, and number attacking at the same moment. Count at several timestamps.
+- How each attack is announced: pose, sound, flash, colour, voice, pause.
+- The fight's rhythm: attack, defend, move, breathe, recover.
+- Light and heavy attacks, combos, ranged options, special moves, finishers, tools.
+- What a successful hit looks and sounds like: reaction, sparks, blood, dust, screen shake, slowdown, sound layers.
+- What being hit looks and sounds like, and how the player recovers.
+- Stagger or guard-break systems, healing, resources, use of the environment.
+- How the space shapes the fight: cover, height, edges, choke points.
+- How each fight begins, reaches its peak and ends.
+
+D. ENEMIES
+- Each type: silhouette, size, weapon, movement, main attack, weakness, and what it forces the player to do.
+- How a type is first introduced, and which combinations come later.
+- Group behaviour: surrounding, waiting, retreating, calling others, reacting to a death.
+- Signs of awareness: searching, hearing, losing track, returning.
+- What is reused, recoloured or resized, and whether it feels repetitive.
+
+E. BOSSES
+- Entrance, first impression, arena shape, music change.
+- A timeline: phase number, start time, end time, what changes.
+- Each attack: how it is announced, how the player answers it, how long the opening is (in seconds, ESTIMATED).
+- How story and character appear during the fight.
+- What makes it memorable, and what drags.
+
+F. COMPANION AND CO-OP
+- Typical distance and position of the companion while walking, sneaking, fighting, climbing and solving puzzles.
+- What they do in a fight, whether they finish enemies, whether they call out danger, whether enemies attack them.
+- When they help, hint, stay quiet, get in the way or teleport.
+- Actions that need both characters, and what each one does.
+- In co-op games: how the camera or screen serves two people, how the two sets of abilities depend on each other, what each player does while waiting.
+
+G. HORSE, MOUNT AND VEHICLE
+- Calling, approaching, mounting, dismounting: steps, time in seconds (ESTIMATED), camera.
+- Speed changes, turning, stopping, jumping, slopes, water, bridges, narrow paths, obstacles.
+- Rider posture at each speed, reins, hands, legs, clothing, mane and tail.
+- TWO RIDERS: who sits where, where the passenger's hands go, how the bodies move together, what the passenger does, how they get on and off, any clipping or sliding.
+- Conversation while riding: when it starts, when it stops, what interrupts it, whether it restarts, how the ride length fits the talk.
+- Does the horse follow roads or avoid obstacles without help?
+- What makes the horse feel alive rather than like a vehicle.
+
+H. STORY, CHARACTERS AND RELATIONSHIPS
+- How each main character is introduced, and what we learn from their actions before anyone explains it.
+- The relationship as a timeline: distance, teasing, conflict, help, trust, betrayal, silence. Give a timestamp and what changed.
+- How trust is shown through GAMEPLAY, for example a boost, a rescue, a shared fight or a changed habit.
+- Body language: eye contact, distance, touch, who walks ahead.
+- How humour works, and when it stops.
+- How attraction or unspoken feeling is shown without words, and whether the other person keeps their freedom.
+- Side characters and villains: first appearance, purpose, how they are made memorable in little time.
+- Hooks: the question each scene leaves open.
+- How cutscenes begin and end, and how control returns to the player.
+Describe dialogue in your own words. Do not quote more than a few words.
+
+I. WORLD AND LEVEL DESIGN
+- Landmarks, light, colour, paths, animals, smoke, sound and people that guide the player.
+- Seconds between points of interest while travelling (ESTIMATED).
+- Tight space followed by open view: where, and what it achieves.
+- Shortcuts, loops, return visits, and how a place changes on the second visit.
+- How the edge of the world is hidden.
+- Stories told by objects alone.
+- What makes a space feel large, and what feels empty.
+
+J. DETAIL AND REALISM
+- Characters: skin, eyes, hair, cloth, sweat, dirt, blood, wetness, wounds, gear moving.
+- World: grass, trees, wind, rain, snow, mud, water, dust, fire, insects, birds, footprints, breakable objects.
+- Light: time of day, shadows, fog, reflections, lamps, contrast between inside and outside.
+- Separate REACTIVE details (they respond to the player) from STATIC details (they only look good).
+- For each strong detail, say how often a normal player would notice it.
+
+K. SOUND AND MUSIC
+- Footsteps on different surfaces, clothing, weapons, breathing, horse, weather, room echo.
+- When music starts, builds, drops or stops, and what caused it.
+- Where silence is used, and what it does.
+
+L. INTERFACE, PROGRESSION AND COSMETICS
+- What is always on screen, what appears only when needed, what never appears.
+- Prompts, tutorials, objective guidance, maps, hints.
+- Skills, upgrades, gear and how a new ability changes play.
+- Outfits: how they look, whether they appear in cutscenes, whether they change stats, how they are earned.
+
+M. PACING
+- A minute-by-minute timeline using: COMBAT, EXPLORE, TALK, PUZZLE, STEALTH, TRAVEL, CUTSCENE, QUIET.
+- Intensity from 1 (calm) to 5 (extreme).
+- The longest stretch without combat, without talk, and without anything new.
+- Where attention would drop, and why.
+
+N. PROBLEMS
+- Bugs, clipping, sliding feet, pop-in, stiff faces, repeated lines, confusing goals, forced slow walking, annoying prompts, unfair hits.
+- What a small team could copy by accident and regret.
+
+==================================================
+6. HOW TO WATCH
+==================================================
+Watch each section three times in your analysis:
+PASS 1, MAP: list what happens and when.
+PASS 2, MEASURE: go back to the most useful moments. Count, compare and estimate.
+PASS 3, CHALLENGE: check every claim against its timestamp. Delete anything you cannot support. Ask "what would prove me wrong?" and look for it.
+
+For the best three moments of each section, write a beat-by-beat breakdown:
+[time] what the player does -> what the game does -> what we see -> what we hear -> how it feels -> why it works.
+
+==================================================
+7. REPORT FORMAT FOR EACH SECTION
+==================================================
+1. COVERAGE: video number and title, time ranges watched, whether you had picture and sound, confidence (high, medium, low).
+2. IN ONE PARAGRAPH: the most important thing this section teaches.
+3. OBSERVATIONS TABLE (at least 25 rows for a 10-minute section, if the evidence supports it):
+   Time | Area (A-N) | What happens | Label | Why it matters
+4. ESTIMATES TABLE:
+   What | Range | How measured | Timestamps | Confidence
+5. THREE KEY MOMENTS: the beat-by-beat breakdowns.
+6. PACING TIMELINE.
+7. DESIGN RULES (5 to 10), each written as:
+   RULE: one clear sentence
+   EVIDENCE: timestamps
+   WHY IT WORKS: the effect on the player
+   OUR ORIGINAL VERSION: how our two rivals and shared horse could use the principle without copying
+   COST FOR A SMALL TEAM: low, medium or high, and why
+   TEST: how to check it in a simple prototype, with a clear pass or fail
+8. WHAT TO AVOID, with timestamps.
+9. EVIDENCE AGAINST: anything that weakens your own conclusions.
+10. NEEDS 60 FPS CHECK: exact timestamps worth recording at high frame rate.
+11. UNKNOWNS.
+
+EXAMPLE OF A BAD OBSERVATION
+"The combat is fluid and satisfying with great enemy AI."
+
+EXAMPLE OF THE FORMAT OF A GOOD ONE (invented, do not reuse)
+"[1:02:14] C, SEEN: four enemies surround the hero, but only the one in front attacks. The two at the edges circle and shout. The same thing happens at [1:02:31] and [1:03:05]. It keeps the fight readable while still feeling dangerous."
+
+==================================================
+8. WORK PLAN
+==================================================
+Do this over many replies. End each reply with "READY FOR: [next step]". When I write CONTINUE, do the next step without asking questions.
+
+STEP 0, ACCESS CHECK: Try videos 1, 12 and 24. For each, tell me one specific thing you SEE at 0:05:00 and one at 0:10:00. If you cannot see the picture, stop and tell me what you can access. Also tell me the longest section you can study well in one reply.
+
+STEP 1, SCOUT: For one game at a time, find the 8 most useful sections of 3 to 10 minutes. Try to include: opening, first fight, group fight, boss, riding or travel, companion teamwork, a quiet conversation, open exploration, stairs or climbing. Table: Start-End | What happens | Areas | Why useful | Confirmed by watching (yes or no). Say which parts of the video you did not check.
+
+STEP 2, DEEP STUDY: Study those sections one per reply, using the full report format in Section 7.
+
+STEP 3, GAME SUMMARY: After a game's sections, write one page: 10 strongest rules, 5 mistakes to avoid, best 3 moments, and what is still unknown.
+
+STEP 4, NEXT GAME: Repeat Steps 1 to 3 in the order of Section 10.
+
+STEP 5, DEVELOPER TALKS: For each talk, separate what the speaker SAID from what the footage shows. List every design rule, number, failed attempt and reason given, with timestamps. Then check whether the walkthroughs support what the speaker said.
+
+STEP 6, COMPARE THE GAMES: One table per area (A-N), games as rows. Then: patterns shared by three or more games, where they disagree, and why.
+
+STEP 7, FINAL BLUEPRINT, using only evidence already collected:
+- The 30 most valuable rules for our game, ranked by player impact against cost
+- Camera guide: suggested framing for walking, fighting, riding, bosses and conversation
+- Combat guide: enemy counts, attack rhythm, enemy roster of 4 to 6 types, 3 boss ideas described only as gameplay tests
+- Companion guide and co-op guide
+- Shared horse guide, including the passenger's experience and how talk fits the ride
+- Relationship guide: how rivalry becomes trust through play, in about 10 steps
+- World guide for three compact regions
+- Detail guide: the 20 cheapest details with the biggest effect
+- Pacing plan for a 4-hour, six-chapter game
+- The first 10 prototypes to build, each with a pass or fail test
+- Your view, with evidence, on the horse, number of chapters, number of regions, length and co-op scope
+- Everything unproven, and all NEEDS 60 FPS CHECK items in one list
+
+If you run out of space, stop at a clean point and write "CONTINUES". Never shorten the evidence to fit.
+
+==================================================
+9. LIMITS
+==================================================
+- Learn principles, not content. Never suggest copying another game's characters, names, plot, dialogue, art, music, maps or signature mechanics.
+- If an idea is too close to one game, say so and offer a different approach.
+- Always remember the team is very small. A brilliant idea they cannot build is not a recommendation. Give a cheaper version.
+- Say clearly when a popular feature is not worth it for us.
+- Do not praise our plan to be polite. If the evidence says something is a bad idea, say it directly.
+
+==================================================
+10. VIDEOS
+==================================================
+Study in this order. "Main areas" shows what to focus on.
+
+GROUP 1: CORE GAMES
+1.  Resident Evil 4 Remake, full game (A, C, D, F)
+    https://www.youtube.com/watch?v=t_kxkRnq4Qg
+2.  God of War (2018), full game (A, C, E, F, H)
+    https://www.youtube.com/watch?v=E3f4UgBs_TQ
+3.  Red Dead Redemption 2, full game (G, H, J, K)
+    https://www.youtube.com/watch?v=AcOpiWppO3k
+4.  Uncharted: The Lost Legacy, full game (F, G, H, I). Start with 0:31:00 to 0:41:00, an open driving chapter with two rivals talking.
+    https://www.youtube.com/watch?v=fqkzN6XuPNs
+5.  The Last of Us Part II, full game (B, C, D, F, J)
+    https://www.youtube.com/watch?v=XE5xZSd-lzk
+6.  Ghost of Tsushima, full game (C, G, I, J)
+    https://www.youtube.com/watch?v=Leb8_DXD7qM
+7.  Elden Ring, full game (C, E, G, I)
+    https://www.youtube.com/watch?v=bg8i4CvE74M
+8.  God of War Ragnarok, full game (C, E, F, H, L)
+    https://www.youtube.com/watch?v=B9iZIkWkWm8
+9.  Uncharted 4, full game (B, H, I, M)
+    https://www.youtube.com/watch?v=d1fFEP9OFPI
+10. The Last of Us Part I, full game (F, H, M)
+    https://www.youtube.com/watch?v=y99DqGw-jG4
+11. Alan Wake 2, full game (H, I, J, K)
+    https://www.youtube.com/watch?v=mH-wXUhV-GE
+
+GROUP 2: HORSE AND TWO RIDERS (short videos, high value for us)
+12. Riding together in Rise of the Ronin, Red Dead Redemption 2 and Ghost of Tsushima (G, H)
+    https://www.youtube.com/watch?v=0ebZoVRNy3o
+13. Horse riding compared in four open-world games (G)
+    https://www.youtube.com/watch?v=uEPpTGAG0bo
+14. Horse realism compared, including Kingdom Come: Deliverance 2 (G, J)
+    https://www.youtube.com/watch?v=V9CIUGiZOkA
+15. 25 horse details in Red Dead Redemption 2 (G, J)
+    https://www.youtube.com/watch?v=O0Nubzf46Wk
+16. Shadow of the Colossus, full game (E, G, I)
+    https://www.youtube.com/watch?v=zAo9OqEmSRM
+
+GROUP 3: TENSION, ENEMIES AND BOSSES
+17. Resident Evil 2 Remake, full game (A, D, I, M)
+    https://www.youtube.com/watch?v=cGTsZBZ4o8g
+18. Resident Evil Village, full game (D, E, I)
+    https://www.youtube.com/watch?v=pkTRRyeqqhk
+19. Sekiro, all bosses, no damage (C, E)
+    https://www.youtube.com/watch?v=ELDztkyOUmg
+20. Black Myth: Wukong, all bosses (E, J)
+    https://www.youtube.com/watch?v=6iIvnim-Xq0
+21. Star Wars Jedi: Survivor, full game (B, C, I, L)
+    https://www.youtube.com/watch?v=os4uIaJMCUw
+
+GROUP 4: TWO HEROES, COMPANIONS AND CO-OP
+22. It Takes Two, full game (F, H, M)
+    https://www.youtube.com/watch?v=jTCpCU1IGG8
+23. Split Fiction, full game (F, H, M)
+    https://www.youtube.com/watch?v=TV4lLE08UeE
+24. Resident Evil 5, full game with a partner (F, C, N)
+    https://www.youtube.com/watch?v=FtCd5V8RHcg
+25. A Plague Tale: Requiem, full game (F, H, J)
+    https://www.youtube.com/watch?v=8QJvkVZij2w
+
+GROUP 5: WHAT SMALLER TEAMS ACHIEVED
+26. Hellblade: Senua's Sacrifice, full game (A, C, H, K)
+    https://www.youtube.com/watch?v=9EgubmL1z3Y
+27. Clair Obscur: Expedition 33, full game (C, H, J, L)
+    https://www.youtube.com/watch?v=8ARD4K45DGA
+
+GROUP 6: DEVELOPER TALKS AND EXPERT ANALYSIS
+28. Evolving Combat in God of War for a New Perspective (GDC)
+    https://www.youtube.com/watch?v=hE5tWF-Ou2k
+29. Raising Atreus for Battle in God of War (GDC)
+    https://www.youtube.com/watch?v=lbyGzzcKg9U
+30. Making the Believable Horses of Red Dead Redemption II (GDC)
+    https://www.youtube.com/watch?v=8vtCqfFAjKQ
+31. Honoring the Blade: Lethality and Combat Balance in Ghost of Tsushima (GDC)
+    https://www.youtube.com/watch?v=dKS2kaI3aXE
+32. The Level Design of God of War (GDC)
+    https://www.youtube.com/watch?v=eSB29qx6sWw
+33. 50 Game Camera Mistakes (GDC)
+    https://www.youtube.com/watch?v=C7307qRmlMI
+34. Dialog System and Tools in Firewatch (GDC)
+    https://www.youtube.com/watch?v=wj-2vbiyHnI
+35. The Secret to Writing Chloe and Nadine, Uncharted: The Lost Legacy
+    https://www.youtube.com/watch?v=IVXlwuMBOf0
+36. The Biggest Decisions Behind Uncharted: The Lost Legacy
+    https://www.youtube.com/watch?v=THSGFJBeYV4
+37. Hellblade: An Independent AAA Experiment (GDC)
+    https://www.youtube.com/watch?v=lL9X1Z0OAbs
+38. The Tech and Tools Behind Clair Obscur: Expedition 33
+    https://www.youtube.com/watch?v=wfOt5vaJFa0
+39. Interactive Wind and Vegetation in God of War (GDC)
+    https://www.youtube.com/watch?v=MKX45_riWQA
+40. Playtesting God of War (GDC)
+    https://www.youtube.com/watch?v=Zr4u5Kf_CT4
+41. Designing the Tutorial for The Last of Us (GDC)
+    https://www.youtube.com/watch?v=7L71MA4Bq2s
+42. The Last of Us, Level Design Breakdown
+    https://www.youtube.com/watch?v=oGM8lR9znDY
+43. Making The Last of Us Part II's Best Level (Game Maker's Toolkit)
+    https://www.youtube.com/watch?v=KW4JlxAEAE0
+44. How Level Design Can Tell a Story (Game Maker's Toolkit)
+    https://www.youtube.com/watch?v=RwlnCn2EB9o
+45. Motion Matching, The Future of Games Animation (GDC 2016)
+    https://www.youtube.com/watch?v=KSTn3ePDt50
+
+If a video is missing, blocked or different from its description, say so and move on. You may suggest a replacement, but mark it as a suggestion and do not invent a link.
+
+==================================================
+11. CHECK YOURSELF BEFORE EVERY REPLY
+==================================================
+- Did I really watch this section, and did I say exactly which part?
+- Does every observation have a timestamp and a label?
+- Did I mix in anything I remember about this famous game without marking it OUTSIDE?
+- Would a designer know what to build from my rules?
+- Did I include evidence against my own view?
+- Is each idea original and affordable for a very small team?
+Fix any "no" before you answer.
+
+==================================================
+START NOW
+==================================================
+Do STEP 0 only. Then stop and write "READY FOR: STEP 1, VIDEO 1".
