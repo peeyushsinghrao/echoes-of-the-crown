@@ -7,7 +7,7 @@ Evolving knowledge for the next session. Rules are in `CLAUDE.md`, decisions in 
 - **Stage A, before Stage 0.** No game code, Unreal project or production asset exists.
 - Work is on the local branch `claude/studio-initialization`. It has not been pushed: this PC has no GitHub login, and F-02 (private repository) should come first.
 - S0-05, the Blender export checker, is done.
-- **Next action:** Founder answers F-01 and F-02. Every remaining Stage 0 task needs UE 5.6, the compiler or the GitHub login.
+- **Next action:** Founder confirms the engine (F-01), the compiler (F-09) and the private repository (F-02).
 
 ## Development PC
 
@@ -18,7 +18,7 @@ Evolving knowledge for the next session. Rules are in `CLAUDE.md`, decisions in 
 | Memory | 16 GB, about 3 GB free with Blender and Unreal open |
 | GPU | RTX 3050 Laptop, 6 GB VRAM, driver 610.74 |
 | Storage | One 512 GB NVMe drive. Free: C: 58 GB, D: 96 GB |
-| Unreal | 5.4.4 at `D:\UE_5.4`. **5.6 not installed.** |
+| Unreal | 5.4.4 at `D:\UE_5.4`. **Do not install 5.6 (D-005).** |
 | Blender | 5.2.5 LTS in `D:\Tools & Utilities`, not on PATH |
 | Compiler | **None** |
 | Git | 2.56.1 with LFS. GitHub CLI not installed. |
@@ -53,7 +53,7 @@ C: and D: are on the same physical drive, so copying between them is not a backu
 
 | Risk | Level | Response |
 |---|---|---|
-| No UE 5.6 and no compiler | Blocker | F-01 |
+| Engine version unconfirmed and no compiler | Blocker | F-01, F-09 |
 | 16 GB RAM and 6 GB VRAM are below Epic's recommendation | Critical | Measure in S0-07 before choosing Lumen, Nanite or a target spec |
 | Scope is large for one person. The blueprint estimates 2,940 to 6,950 hours. | Critical | Stage gates, and real measurements from Stage 0 |
 | Public repository | High | F-02 |
@@ -65,6 +65,8 @@ C: and D: are on the same physical drive, so copying between them is not a backu
 | Previous conversations are unavailable | Medium | Founder exports the text files |
 
 ## Session log
+
+**2026-12-23, engine.** The Founder said not to install UE 5.6. Checked that the installed 5.4.4 covers the Stage 0 prototypes. The foundation documents still say 5.6 until F-01 is answered.
 
 **2026-12-23, S0-05.** Built and tested `Tools/Blender/export_batch.py`. UE 5.6, the compiler and the GitHub login were still missing, and the repository was still public.
 

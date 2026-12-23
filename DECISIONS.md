@@ -10,22 +10,32 @@ Record of Founder decisions and open decision requests. The latest explicit Foun
 | D-002 | 2026-12-23 | Skills must be used throughout production, and phase and task documents must name the exact commands to activate. | Founder, onboarding message | `SKILLS_AND_WORKFLOWS.md`, `TASKS.md` and section 40 of `PRODUCTION_PHASES.md`. |
 | D-003 | 2026-12-23 | The current direction in the onboarding message is the product baseline: third-person action-adventure RPG, semi-open world, Kunal and Ishi both playable, AI companion, optional two-player online co-op, one shared horse, about 3-5 hours, PC first. | Founder, onboarding message | Matches PRD-F-001 to PRD-F-030. The story stays open. |
 | D-004 | 2026-12-23 | Claude may install verified free tools without asking each time. Paid, administrator-level, security-sensitive, externally exposed and irreversible actions still need approval. | Founder, onboarding message | Applied in the requests below. |
+| D-005 | 2026-12-23 | **Do not install Unreal Engine 5.6.** | Founder, chat | D-001 still names 5.6 as the engine, so the project engine must be confirmed. See F-01. |
 
 The seven foundation documents still carry the status "Draft, awaiting Founder approval".
 
 ## Open requests
 
-### F-01: Install Unreal Engine 5.6 and a C++ compiler
+### F-01: Confirm the project engine
 
 | | |
 |---|---|
-| Current state | UE 5.4.4 is installed. UE 5.6 is not. No Visual Studio or MSVC compiler is installed. |
-| Proposal | Install UE 5.6 from the Epic Games Launcher, and Visual Studio 2022 (17.14) with the C++ game workload and a Windows 11 SDK. |
-| Evidence | `Build.version` reads 5.4.4. Epic's setup guide lists VS 2022 17.8 or later for UE 5.6, recommends 17.14, and does not support VS 2026 for it. |
-| Benefit | Unblocks every Stage 0 task that touches Unreal. |
-| Risk and cost | Free. Needs administrator approval. The D: drive has about 96 GB free, and UE 5.4 occupies 38.7 GB. |
-| Alternative | Stay on UE 5.4.4. It still needs the compiler, and the local Unreal MCP (5.5+) would not support it. |
-| Recommendation | **Approve.** Keep UE 5.4 until 5.6 has compiled and packaged a project, then remove it. |
+| Current state | D-001 names UE 5.6. D-005 says not to install it. UE 5.4.4 is the only engine on the PC. |
+| Proposal | Make the installed UE 5.4.4 the project engine and correct the documents. |
+| Evidence | The install is complete for Win64 development and Shipping builds. The Gameplay Ability System, StateTree, Smart Objects, Enhanced Input, Motion Warping, Pose Search, Niagara, Control Rig, Common UI, the EOS online plugin and editor Python are all present. |
+| Benefit | No download. Every Stage 0 prototype can be attempted. |
+| Risks | No in-editor MetaHuman Creator, which arrived in 5.6. According to the research, its web version closed in November 2026, so new MetaHumans could not be made for this engine. The Flopperam editor plugin needs 5.5 or later. FlowGraph 2.1 is the last release for 5.4. Moving to a newer engine later costs more as content grows. |
+| Alternative | Install 5.6 later, before Stage C locks the engine. |
+| Recommendation | **Use 5.4.4 for Stage 0.** Review the engine at the Stage 0 gate, before hero character work. |
+
+### F-09: Install Visual Studio 2022
+
+| | |
+|---|---|
+| Current state | No C++ compiler. Needed for C++ in any Unreal version. |
+| Proposal | Visual Studio 2022 with the C++ game workload, MSVC 14.38 and Windows SDK 10.0.22621, which UE 5.4.4's own configuration file suggests. |
+| Risk and cost | Free. Needs administrator approval. |
+| Recommendation | **Approve.** |
 
 ### F-02: Make the GitHub repository private
 

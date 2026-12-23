@@ -22,8 +22,8 @@ This file is the task board and the Stage 0 plan. Pass criteria are in `docs/QA_
 
 | ID | Task | Phase | Depends on | Priority | Status |
 |---|---|---|---|---|---|
-| S0-01 | Install the C++ toolchain | P24.01 | F-01 | P0 | BLOCKED |
-| S0-02 | Install and pin UE 5.6 | P24.01 | F-01 | P0 | BLOCKED |
+| S0-01 | Install the C++ toolchain | P24.01 | F-09 | P0 | BLOCKED |
+| S0-02 | Confirm and pin the engine | P24.01 | F-01 | P0 | BLOCKED |
 | S0-03 | Source control and backup setup | P24.02 | GitHub login, F-02 | P0 | BLOCKED |
 | S0-04 | C++ project that compiles and packages | P12.01, P24.03 | S0-01, S0-02 | P0 | BACKLOG |
 | S0-05 | Blender export and validation tool | P21.02 | None | P1 | DONE |
@@ -49,26 +49,26 @@ The eight-week plan in `MASTER_PROJECT_PLAN.md` stays a planning model. Effort i
 
 ### S0-01: Install the C++ toolchain
 
-- **Work:** Visual Studio 2022 17.14, workload "Game development with C++", Windows 11 SDK 10.0.22621 or later.
+- **Work:** Visual Studio 2022, workload "Game development with C++", MSVC 14.38 for UE 5.4.4, Windows SDK 10.0.22621.
 - **Owner:** Founder approves the administrator prompt. Claude verifies.
-- **Acceptance:** `vswhere` finds VS 2022, and UE 5.6's build tool reports a valid compiler and SDK.
+- **Acceptance:** `vswhere` finds VS 2022, and Unreal's build tool reports a valid compiler and SDK.
 
 | Order | Activate | Where and why | Expected output |
 |---|---|---|---|
 | - | No skill needed | Standard installer | Version record in `PROJECT_MEMORY.md` |
 
-### S0-02: Install and pin UE 5.6
+### S0-02: Confirm and pin the engine
 
-- **Work:** Install UE 5.6 through the Epic Games Launcher to D:. Record the exact patch.
-- **Owner:** Founder starts the install. Claude verifies.
-- **Acceptance:** `Engine/Build/Build.version` reads 5.6.
+- **Work:** Founder confirms the version (F-01). UE 5.6 must not be installed (D-005). Correct the documents and pin the version.
+- **Owner:** Founder decides. Claude applies it.
+- **Acceptance:** The confirmed version matches `Engine/Build/Build.version` and every document.
 
 | Order | Activate | Where and why | Expected output |
 |---|---|---|---|
-| 1 | `/setup-engine unreal 5.6` | Repository root, after the install. Pins the version for the studio skills. | Engine entries in `project.yaml` and an engine reference folder |
+| 1 | `/setup-engine unreal 5.4` | Repository root, once F-01 confirms 5.4.4. Pins the version for the studio skills. | Engine entries in `project.yaml` and an engine reference folder |
 | 2 | `/project-stage-detect` | Confirms that the skills see the project correctly | Stage and gap report |
 
-The skills' own Unreal reference is written for 5.8. Check every API against the installed 5.6 headers.
+The skills' own Unreal reference is written for 5.8. Check every API against the installed engine's headers.
 
 ### S0-03: Source control and backup setup
 
