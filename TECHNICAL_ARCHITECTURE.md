@@ -11,8 +11,7 @@ version control, testing, security and production infrastructure.
 ```
 
 ```
-One important technical distinction: Unreal Engine 5.9 is officially released,
-and Blender's 5.2 branch is an LTS release. Specific patches, plugins and
+The project uses Unreal Engine 5.6 and Blender 5.2.5 LTS (Founder decision D-001). Specific patches, plugins and
 integrations will still need compatibility testing before we lock them. Unreal
 Engine +3
 ```
@@ -626,19 +625,19 @@ Examples:
 
 - `| Category | Technology | Status | |---|---|---|` 
 
-- `| Game Engine | Unreal Engine 5.9.x | Recommended baseline |` 
+- `| Game Engine | Unreal Engine 5.6 | Founder decision D-001 |` 
 
-- `| Engine Fallback | Unreal Engine 5.8.4 | Compatibility fallback candidate |` 
+- `| Engine Fallback | None approved | Needs a Founder decision |` 
 
 - `| Game Programming | C++ | Approved direction |` 
 
 - `| Visual Scripting | Unreal Blueprints | Supported |` 
 
-- `| 3D Creation | Blender 5.2 LTS branch | Recommended starting branch |` 
+- `| 3D Creation | Blender 5.2 LTS branch | Founder decision D-001 |` 
 
-- `| Blender Patch | 5.2.6 candidate | Verify official stable build |` 
+- `| Blender Patch | 5.2.5 | Installed and verified 23 December 2026 |` 
 
-- `| Alternative Blender | 5.3.x stable | Compatibility comparison |` 
+- `| Alternative Blender | None approved | Needs a Founder decision |` 
 
 - `| Coding Agent | Claude Code CLI | Primary |` 
 
@@ -695,20 +694,20 @@ Examples:
 ```
 
 ```
-The current technical research recommends Unreal Engine 5.9.
+The project engine is Unreal Engine 5.6 (Founder decision D-001, 23 December 2026).
 ```
 
 ```
-UE 5.9 was officially released on 10 December 2026.
+The research PDFs recommend UE 5.9. The Founder decision supersedes them.
 ```
 
 ```
-Its official release information describes expanded editor Python automation and
-Unreal MCP functionality.
+Features the research describes as new in UE 5.7, 5.8 or 5.9 are not available in
+UE 5.6 and must not be designed around.
 ```
 
 ```
-However, it is a recently released engine version as of this document's date.
+UE 5.6 must still pass Stage 0 on the development PC.
 ```
 
 ```
@@ -719,9 +718,9 @@ Therefore:
 **Initial strategy:**
 ```
 
-- `Evaluate UE 5.9.x during Stage 0.` 
+- `Validate UE 5.6 during Stage 0.` 
 
-- `Keep UE 5.8.4 as a potential rollback baseline.` 
+- `Bring any proposed engine change to the Founder.` 
 
 - `Test the exact required plugins.` 
 
@@ -777,7 +776,7 @@ Blender is the primary 3D creation environment.
 ```
 
 ```
-The blueprint proposes Blender 5.2.6.
+The project version is Blender 5.2.5 LTS (Founder decision D-001).
 ```
 
 ```
@@ -790,8 +789,7 @@ channel before installation.
 ```
 
 ```
-Blender 5.3 stable is another candidate, but it must be tested against the
-required add-ons and pipelines.
+Any other Blender version needs a Founder decision and a compatibility test.
 ```
 
 ```
@@ -837,13 +835,13 @@ project:
   target_platform: Win64
 engine:
   name: Unreal Engine
-  version: 5.9.x
-  status: provisional
-  fallback: 5.8.4
+  version: "5.6"
+  status: founder_decided_not_yet_installed
+  fallback: none_approved
 art:
   name: Blender
-  version: 5.2.x
-  status: provisional
+  version: 5.2.5
+  status: installed
 source_control:
   code: Git
   unreal_binaries: pending_selection
@@ -4911,8 +4909,8 @@ It does not replace proper technical instructions or validation.
 ```
 
 ```
-Unreal Engine 5.9 introduces official Unreal MCP capabilities and expanded
-editor automation.
+Epic's official Unreal MCP first appears in UE 5.8 as an experimental plugin. It is
+not part of UE 5.6, so this project needs another integration or none.
 ```
 
 ```
@@ -6363,15 +6361,15 @@ Avoid one enormous automation script that handles unrelated tasks.
 The blueprint proposes several initial skill candidates:
 ```
 
-- ``ue59-compile-and-test`` 
+- ``ue56-compile-and-test`` 
 
-- ``ue59-asset-naming-audit`` 
+- ``ue56-asset-naming-audit`` 
 
-- ``blender-ue59-batch-export`` 
+- ``blender-ue56-batch-export`` 
 
-- ``ue59-network-co-op-check`` 
+- ``ue56-network-co-op-check`` 
 
-- ``ue59-insights-profile`` 
+- ``ue56-insights-profile`` 
 
 ```
 Claude may rename, merge or replace these when better approaches are found.
@@ -6823,8 +6821,8 @@ The initial decisions requiring validation include:
 |`| ID      | Decision                     | Current Status                    |`<br>|
 |---|
 |`| ------- | ---------------------------- | --------------------------------- |`|
-|`| ADR-001 | Unreal Engine version        | UE 5.9.x candidate                |`|
-|`| ADR-002 | Blender version              | 5.2 LTS candidate                 |`|
+|`| ADR-001 | Unreal Engine version        | UE 5.6, Founder decision D-001    |`|
+|`| ADR-002 | Blender version              | 5.2.5 LTS, Founder decision D-001 |`|
 |`| ADR-003 | C++ / Blueprint division     | C++-first direction               |`|
 |`| ADR-004 | Core module architecture     | Modular architecture              |`|
 |`| ADR-005 | GAS adoption                 | Technical prototype required      |`|

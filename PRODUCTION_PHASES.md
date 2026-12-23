@@ -394,8 +394,8 @@ architecture |
 
 ```
 | Asset pipeline | Blender to Unreal |
-| Engine | UE 5.9 candidate |
-| Blender | 5.2 LTS candidate |
+| Engine | UE 5.6 (Founder decision D-001) |
+| Blender | 5.2.5 LTS (Founder decision D-001) |
 ```
 
 ```
@@ -8104,8 +8104,107 @@ integration.
 ```
 
 ```
-END OF PRODUCTION_PHASES.md
+Section 40 follows: skill activation by department.
 ```
 
 > `**A note about this draft:** I have defined all 24 departments and given each an independent work breakdown, but these are initial work packages—not yet thousands of implementation tickets. Once Claude receives the package, it should expand the relevant workstream into more granular tasks using actual research, installed skills, available software and verified project constraints. It is explicitly allowed to add further departments and phases.` 
 
+# 40. SKILL ACTIVATION BY DEPARTMENT
+
+Added 23 December 2026 (Founder decision D-002). Run the commands in the order shown. Stage 0 work has its own per-task tables in `TASKS.md`. Full details of each skill are in `SKILLS_AND_WORKFLOWS.md`.
+
+"Agent" entries are requested by name and have no slash command. Before a department starts a new phase, its tasks get the same per-task table that Stage 0 has.
+
+| Department | Order | Activate | When and where | Purpose | Expected output |
+|---|---|---|---|---|---|
+| P01 Studio Management | 1 | `/sprint-plan` | P01.02, start of each work cycle | Select and order work | Sprint plan |
+| | 2 | `/sprint-status` | P01.03, any time | Quick progress check | Status summary |
+| | 3 | `/scope-check` | P01.05, before accepting new work | Detect scope growth | Scope report |
+| | 4 | `/milestone-review` | P01.06, before each gate | Gather gate evidence | Milestone report |
+| P02 Research | 1 | `/anthropic-skills:deep-research` | P02.01 to P02.04 | Sourced research | Entry in `docs/AAA_RESEARCH.md` |
+| P03 Narrative | 1 | `/brainstorm` | P03.01, Stage B | Several different story premises | Concept options for the Founder |
+| | 2 | `/team-narrative` | P03.02 to P03.05 | World, characters, dialogue | Narrative documents |
+| | 3 | `/gamedev:dialogue-systems` | P03.06 | Dialogue structure and conditions | Dialogue data design |
+| | 4 | `/consistency-check` | P03.07 | Find contradictions | Conflict list |
+| P04 Game Design | 1 | `/map-systems` | P04.01, Stage B | Split the game into systems | Systems index |
+| | 2 | `/design-system` | P04.02 to P04.06, once per system | Write each system's design | One design document per system |
+| | 3 | `/gamedev:rpg` | P04.06 | Progression numbers | Progression model |
+| | 4 | `/design-review` | After each document | Completeness check | Review verdict |
+| | 5 | `/review-all-gdds` | End of Stage B | Contradictions between systems | Cross-review report |
+| P05 World and Level | 1 | `/team-level` | P05.02 to P05.05 | Region and encounter design | Level documents |
+| | 2 | `/gamedev:level-design` | P05.03, P05.04 | Metrics, pacing, greybox | Layout and metrics |
+| | 3 | `/playtest-report` | P05.07 | Record player confusion | Playtest report |
+| P06 Character Art | 1 | `/art-bible` | P06.01, Stage B | Visual identity | Art bible draft |
+| | 2 | `/asset-spec` | P06.02, once per character | Specification for each asset | Asset specification |
+| | 3 | Blender MCP and agent: technical-artist | P06.03 | Modelling support and checks | Validated model |
+| P07 Environment Art | 1 | `/asset-spec` | P07.01 | Kit pieces and sizes | Asset specification |
+| | 2 | `/gamedev:create-game-assets` | P07.02, P07.03 | Plan and check assets | Asset list and files |
+| | 3 | `/asset-audit` | P07.06 | Names, formats, sizes | Audit report |
+| P08 Rigging | 1 | Agent: technical-artist, with Blender MCP | P08.01 to P08.06 | Skeletons and skinning. No matching skill is installed. | Rig and test report |
+| P09 Animation | 1 | Agent: unreal-specialist | P09.02 to P09.07 | Animation blueprints. No matching skill is installed. | Animation setup |
+| | 2 | `/gamedev:game-feel` | P09.03 | Timing and impact | Tuned timings |
+| P10 Lighting | 1 | `/gamedev:game-visuals` | P10.01, P10.02 | Look development | Look notes |
+| | 2 | `/perf-profile` | P10.05 | Cost of lighting choices | Profile report |
+| P11 Cinematics | 1 | `/gamedev:camera-systems` | P11.02, P11.05 | Shot and blend rules | Camera settings |
+| | 2 | Agent: unreal-specialist | P11.03, P11.04 | Sequencer. No matching skill is installed. | Level Sequences |
+| P12 Core Engineering | 1 | `/create-architecture` | P12.01, Stage C | System structure | Architecture document |
+| | 2 | `/gamedev:unreal-cpp-gameplay` | P12.01, P12.02 | C++ classes | Gameplay code |
+| | 3 | `/gamedev:unreal-enhanced-input` | P12.02 | Player input | Input setup |
+| | 4 | `/gamedev:camera-systems` | P12.03 | Gameplay camera | Camera component |
+| | 5 | `/gamedev:save-systems` | P12.05 | Versioned saves | Save design |
+| | 6 | `/code-review` | P12.06, before each merge | Independent check | Findings |
+| P13 Combat | 1 | `/team-combat` | P13.02 to P13.04 | Design to validation | Combat feature |
+| | 2 | Agent: ue-gas-specialist | P13.03 | Abilities and effects | Ability code |
+| | 3 | `/gamedev:game-feel` | P13.04 | Hit feedback | Tuned feedback |
+| | 4 | `/balance-check` | P13.05 | Numbers | Balance report |
+| P14 AI | 1 | `/gamedev:game-ai` | P14.01 | Choose behaviour structure | State list |
+| | 2 | `/gamedev:unreal-behavior-trees` | P14.02, if S0-12 selects it | Enemy behaviour | Behavior Tree |
+| | 3 | `/gamedev:ai-behavior-trees-utility-ai` | P14.04 | Companion decisions | Companion design |
+| P15 RPG and Quests | 1 | `/design-system` | P15.01, P15.04 | Progression and quest rules | Design documents |
+| | 2 | `/gamedev:rpg` | P15.02 | Growth curves | Progression tables |
+| | 3 | `/balance-check` | P15.07 | Broken progressions | Balance report |
+| P16 Multiplayer | 1 | `/architecture-decision` | P16.01 | Topology and service | ADR |
+| | 2 | Agent: ue-replication-specialist | P16.02 to P16.07 | Networking. No matching skill is installed. | Network code |
+| | 3 | `/security-audit` | P16.08 | Exposed or trusted data | Findings |
+| P17 Horse | 1 | `/design-system` | P17.01, after the prototype | Final mount rules | Mount design |
+| | 2 | `/gamedev:unreal-cpp-gameplay` | P17.03 to P17.05 | Movement and seats | Horse code |
+| | 3 | Agent: ue-replication-specialist | P17.08 | Seat synchronisation | Network test |
+| | 4 | `/gamedev:camera-systems` | P17.09 | Riding camera | Camera mode |
+| P18 UI/UX | 1 | `/ux-design` | P18.01, P18.02 | Screen flow | UX specification |
+| | 2 | `/ux-review` | Before building | Check the specification | Review verdict |
+| | 3 | `/gamedev:game-ui-ux` | P18.03 to P18.06 | HUD and menus | Interface design |
+| | 4 | `/team-ui` | P18.07 | Build and polish | Working interface |
+| P19 VFX | 1 | `/gamedev:unreal-niagara` | P19.02 to P19.06 | Effects | Niagara systems |
+| | 2 | `/gamedev:shader-programming` | P19.02 | Effect materials | Material functions |
+| | 3 | `/perf-profile` | P19.07 | Effect cost | Profile report |
+| P20 Audio | 1 | `/team-audio` | P20.01, P20.02 | Direction and specifications | Audio documents |
+| | 2 | `/gamedev:audio-design` | P20.03 to P20.09 | Buses, variation, mix | Mix design |
+| | 3 | `/acestep-docs`, then `/anthropic-skills:acestep` | P20.07, temporary music only | Placeholder tracks | Files logged in the asset register |
+| P21 Technical Art | 1 | Agent: tools-programmer | P21.02, P21.03 | Export and import tools | Scripts and tests |
+| | 2 | `/asset-audit` | P21.07 | Standards check | Audit report |
+| P22 QA | 1 | `/qa-plan` | P22.01, each cycle | Decide what to test | Test plan |
+| | 2 | `/smoke-check` | Every build | Main path | Pass or fail report |
+| | 3 | `/team-qa` | P22.02 to P22.05 | Full test cycle | Test results |
+| | 4 | `/bug-report`, then `/bug-triage` | When a defect is found | Record and rank | Bug records |
+| | 5 | `/regression-suite` | P22.07 | Missing coverage | Coverage report |
+| | 6 | `/soak-test` | P22.08 | Long sessions | Soak protocol |
+| P23 Performance | 1 | `/perf-profile` | P23.01 to P23.08 | Measure | Profile report |
+| | 2 | `/gamedev:performance-optimization` | After measuring | Find and fix the limit | Ranked fixes |
+| P24 Build and Release | 1 | `/gamedev:unreal-packaging` | P24.01 to P24.04 | Cook and package | Build |
+| | 2 | `/release-checklist` | P24.05 | Release readiness | Checklist |
+| | 3 | `/gamedev:steam-publish` | P24.06, after Founder approval | Store upload | Store build |
+| | 4 | `/launch-checklist` (Founder types it) | P24.07 | Final readiness | Launch checklist |
+| | 5 | `/patch-notes` | P24.08 | Player-facing notes | Patch notes |
+
+## 40.1 Production plan change report PC-001
+
+| Change | Reason |
+|---|---|
+| Performance is first measured right after the first compile, not in week 7 | The PC is below Epic's recommended memory and VRAM, which could change every later choice |
+| An empty project is packaged at the start of Stage 0 | Packaging faults are cheapest to find in an empty project |
+| Two-player networking comes before combat, companion and horse | Those three all depend on it |
+| Save and load ownership is assigned to P12, with P15 and P16 contributing | The PRD requires it, but no department owned it |
+| Rights and consent ownership is assigned to P01 | It was a rule without an owner |
+| A failed horse prototype goes to the Founder | The blueprint would have reduced a protected feature |
+
+Approved product requirements changed: no. Founder approval required: no.

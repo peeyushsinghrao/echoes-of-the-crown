@@ -942,11 +942,11 @@ Expected production areas:
 ```
 
 ```
-UE 5.9 is the proposed target, subject to validation.
+UE 5.6 is the project engine (Founder decision D-001), subject to Stage 0 validation.
 ```
 
 ```
-UE 5.8.4 is the proposed fallback.
+No fallback version is approved.
 ```
 
 ```
@@ -996,7 +996,7 @@ Expected production responsibilities:
 - `Unreal integration.` 
 
 ```
-Blender 5.2 is the proposed starting baseline, subject to compatibility
+Blender 5.2.5 LTS is the project version (Founder decision D-001), subject to
 validation.
 ```
 
