@@ -6,7 +6,7 @@
 
 ### How far to trust this report
 
-**No source page could be opened during this research, and no video was watched.** Every outside fact comes from a search engine's summary of a page. The links are where to check, not proof that the page was read. Quotes and figures need checking before anyone repeats them publicly. These tags show what kind of source stands behind a claim:
+**Almost everything here rests on search summaries, not on pages we read.** The research was written before any source page could be opened. A short check afterwards covered one developer talk and a few pages; see "What has been checked at the source" below. Every other outside fact comes from a search engine's summary of a page. The links are where to check, not proof that the page was read. Quotes and figures need checking before anyone repeats them publicly. These tags show what kind of source stands behind a claim:
 
 | Tag | Meaning |
 |---|---|
@@ -15,6 +15,24 @@
 | **[Community]** | Measured or reported by players, modders, fan wikis or forum users |
 | **[Press]** | Journalist, critic or guide writer |
 | **[Ours]** | Our own reasoning or arithmetic. Not a sourced fact |
+
+### What has been checked at the source
+
+| Item | Result |
+|---|---|
+| [Hellblade: An Independent AAA Experiment](https://www.youtube.com/watch?v=lL9X1Z0OAbs) | Full automatic captions read. The talk was given mid-development, so its figures are plans, not results |
+| The Last of Us Part II: about $220 million, peak of 200 full-time staff | Matches [Wikipedia](https://en.wikipedia.org/wiki/The_Last_of_Us_Part_II), which cites Sony documents |
+| GDC talks on God of War combat, God of War level design and Red Dead Redemption 2 horses | GDC Vault pages opened; the talks and speakers are real. The talks themselves have not been watched |
+| Four other YouTube talks | Not available: YouTube asked for a sign-in |
+| Other Wikipedia checks | Not completed: the site limited our requests |
+
+**The Hellblade talk strengthens the main warning.** The plan was [15 people for two years](https://www.youtube.com/watch?v=lL9X1Z0OAbs) [Dev], about 30 person-years. The reported result was about 20 people for three years, about 60. So an experienced studio that deliberately cut its scope still needed roughly twice its plan [Ours]. Other lessons from the talk [Dev]:
+
+- About nine months went on prototyping, to learn what those 15 people could really make before the game was fully designed.
+- One artist built the world from reusable kit parts, procedural tools and scans of real objects.
+- The team kept the engine almost unmodified, with three programmers.
+- Performance capture was done in a meeting room with cheap, improvised equipment.
+- The speaker said the small team worked because its members were very experienced and each covered two or three jobs.
 
 ## Nine decisions need your answer
 
@@ -201,7 +219,7 @@ Numbers in the "Do" column are our starting proposals to test, unless they carry
 
 ## Watch and read these next, in order
 
-None of these has been viewed. YouTube access was blocked during this research, so transcripts are the next job once access exists.
+Only item 2 has been read so far, from its captions. YouTube now opens, but it asked for a sign-in on items 1, 4, 6, 9 and 10. Item 12 is gameplay footage with no useful speech, so it needs to be watched, not read.
 
 | # | Item | Look for |
 |---|---|---|
