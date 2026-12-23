@@ -28,6 +28,9 @@ C: and D: are on the same physical drive, so copying between them is not a backu
 
 ## Technical lessons
 
+- The Unreal project files and `Tools/Build/build.ps1` were written before a compiler existed. **Not compiled yet.** Next: compile, create the start map with `Tools/Unreal/create_boot_map.py`, test, package.
+- An open Unreal Editor blocks command-line builds. Close it first.
+- Claude's shell cannot open the GitHub sign-in window. The Founder signs in once from a normal PowerShell window.
 - PowerShell sessions opened before Git was installed cannot find `git`. Git Bash can.
 - Call Blender by its full path, in quotes, with `--background --factory-startup --python-exit-code 1`.
 - FBX settings that kept a cube at 1.0 m on re-import into Blender: `apply_scale_options='FBX_SCALE_ALL'`, `axis_forward='-Z'`, `axis_up='Y'`, `add_leaf_bones=False`. Not yet tested in Unreal.

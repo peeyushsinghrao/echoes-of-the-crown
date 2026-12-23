@@ -23,9 +23,9 @@ This file is the task board and the Stage 0 plan. Pass criteria are in `docs/QA_
 | ID | Task | Phase | Depends on | Priority | Status |
 |---|---|---|---|---|---|
 | S0-01 | Install the C++ toolchain | P24.01 | None | P0 | IN PROGRESS |
-| S0-02 | Confirm and pin the engine | P24.01 | None | P0 | IN PROGRESS |
+| S0-02 | Confirm and pin the engine | P24.01 | None | P0 | DONE |
 | S0-03 | Source control and backup setup | P24.02 | GitHub login, F-02 | P0 | BLOCKED |
-| S0-04 | C++ project that compiles and packages | P12.01, P24.03 | S0-01, S0-02 | P0 | BACKLOG |
+| S0-04 | C++ project that compiles and packages | P12.01, P24.03 | S0-01, S0-02 | P0 | IN PROGRESS |
 | S0-05 | Blender export and validation tool | P21.02 | None | P1 | DONE |
 | S0-06 | Blender to Unreal transfer | P21.03 | S0-04, S0-05 | P0 | BACKLOG |
 | S0-07 | Early performance check on this PC | P23.01 | S0-04 | P0 | BACKLOG |
@@ -59,6 +59,7 @@ The eight-week plan in `MASTER_PROJECT_PLAN.md` stays a planning model. Effort i
 
 ### S0-02: Confirm and pin the engine
 
+- **Evidence:** `Build.version` reads 5.4.4. Pinned by hand in `project.yaml` and `docs/engine-reference/unreal/VERSION.md`, because `/setup-engine` would also rewrite `CLAUDE.md`.
 - **Work:** UE 5.4.4 confirmed by the Founder (D-006). Documents corrected. Pin the version for the studio skills.
 - **Owner:** Claude.
 - **Acceptance:** `Engine/Build/Build.version` and every document say 5.4.4, and `project.yaml` names the engine.

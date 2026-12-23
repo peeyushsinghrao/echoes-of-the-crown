@@ -10,29 +10,29 @@
 
 ## Engine & Language
 
-- **Engine**: [TO BE CONFIGURED — run /setup-engine]
-- **Language**: [TO BE CONFIGURED]
-- **Rendering**: [TO BE CONFIGURED]
-- **Physics**: [TO BE CONFIGURED]
+- **Engine**: Unreal Engine 5.4.4
+- **Language**: C++ first, with thin Blueprints for assets and presentation
+- **Rendering**: Undecided until task S0-07 measures the development PC
+- **Physics**: Chaos
 
 ## Input & Platform
 
 <!-- Written by /setup-engine. Read by /ux-design, /ux-review, /test-setup, /team-ui, and /dev-story -->
 <!-- to scope interaction specs, test helpers, and implementation to the correct input methods. -->
 
-- **Target Platforms**: [TO BE CONFIGURED — e.g., PC, Console, Mobile, Web]
-- **Input Methods**: [TO BE CONFIGURED — e.g., Keyboard/Mouse, Gamepad, Touch, Mixed]
+- **Target Platforms**: PC (Win64)
+- **Input Methods**: Keyboard/Mouse and Gamepad (provisional)
 - **Primary Input**: [TO BE CONFIGURED — the dominant input for this game]
 - **Gamepad Support**: [TO BE CONFIGURED — Full / Partial / None]
-- **Touch Support**: [TO BE CONFIGURED — Full / Partial / None]
+- **Touch Support**: None
 - **Platform Notes**: [TO BE CONFIGURED — any platform-specific UX constraints]
 
 ## Naming Conventions
 
-- **Classes**: [TO BE CONFIGURED]
-- **Variables**: [TO BE CONFIGURED]
-- **Signals/Events**: [TO BE CONFIGURED]
-- **Files**: [TO BE CONFIGURED]
+- **Classes**: Unreal prefixes plus the project name, for example `AEchoesHeroCharacter`
+- **Variables**: PascalCase, booleans start with `b`
+- **Signals/Events**: Delegates named `On...`
+- **Files**: Class name without the prefix. Assets use `SM_`, `SK_`, `M_`, `MI_`, `T_`, `BP_`, `ABP_`, `NS_`, `L_`
 - **Scenes/Prefabs**: [TO BE CONFIGURED]
 - **Constants**: [TO BE CONFIGURED]
 
@@ -45,7 +45,7 @@
 
 ## Testing
 
-- **Framework**: [TO BE CONFIGURED]
+- **Framework**: Unreal Automation Framework
 - **Minimum Coverage**: [TO BE CONFIGURED]
 - **Required Tests**: Balance formulas, gameplay systems, networking (if applicable)
 
@@ -70,11 +70,11 @@
 <!-- Read by /code-review, /architecture-decision, /architecture-review, and team skills -->
 <!-- to know which specialist to spawn for engine-specific validation. -->
 
-- **Primary**: [TO BE CONFIGURED — run /setup-engine]
-- **Language/Code Specialist**: [TO BE CONFIGURED]
-- **Shader Specialist**: [TO BE CONFIGURED]
-- **UI Specialist**: [TO BE CONFIGURED]
-- **Additional Specialists**: [TO BE CONFIGURED]
+- **Primary**: unreal-specialist
+- **Language/Code Specialist**: unreal-specialist
+- **Shader Specialist**: unreal-specialist
+- **UI Specialist**: ue-umg-specialist
+- **Additional Specialists**: ue-gas-specialist, ue-blueprint-specialist, ue-replication-specialist
 - **Routing Notes**: [TO BE CONFIGURED]
 
 ### File Extension Routing
