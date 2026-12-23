@@ -1,0 +1,36 @@
+# Unreal generated files
+Binaries/
+Build/
+!Tools/Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+*.VC.db
+*.opensdf
+*.sdf
+*.sln
+*.slnx
+*.suo
+*.xcodeproj
+*.xcworkspace
+
+# IDE and OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Local settings and secrets
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+project.local.yaml
+.env
+*.pem
+*.key
+
+__pycache__/

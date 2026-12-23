@@ -1,0 +1,21 @@
+* text=auto
+*.sh text eol=lf
+*.awk text eol=lf
+*.py text eol=lf
+*.bat text eol=crlf
+
+# Binary files: never merge or convert. Locking/storage for Unreal assets is undecided (DECISIONS.md, F-07).
+*.uasset binary
+*.umap binary
+*.blend binary
+*.fbx binary
+*.glb binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.png binary
+*.jpg binary
+*.tga binary
+*.exr binary
+*.psd binary
+*.pdf binary
