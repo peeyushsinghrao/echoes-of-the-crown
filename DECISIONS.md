@@ -46,7 +46,8 @@ Accepted by the Founder, who will change the setting. Still public when last che
 | | |
 |---|---|
 | Current state | Research targets 60 FPS at 1440p with VRAM limits of 7.2 GB (Medium) and 10.5 GB (High). The development PC has 6 GB VRAM and 16 GB RAM, below Epic's recommended 8 GB and 32 GB. |
-| Proposal | Wait for the measurements in S0-07, then set the target profile from evidence. |
+| Evidence so far | On an empty map: 106 FPS at 1080p High with 67% scale and Lumen, 53 FPS at 1080p Epic full scale, 33 FPS at 1440p Epic full scale. |
+| Proposal | Work towards 1080p, High, upscaled, 60 FPS on this laptop. Confirm it with a scene that has real content. |
 | Recommendation | **No purchase now.** If S0-07 shows memory is the limit, a RAM upgrade is the first thing to price. |
 
 ### F-06: billion-context or Remote Control

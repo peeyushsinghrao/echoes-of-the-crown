@@ -9,6 +9,10 @@ import unreal
 MAP = "/Game/Echoes/Levels/L_Boot"
 TEMPLATE = "/Engine/Maps/Templates/Template_Default"
 
+# Without the editor window nothing has filled the asset registry yet.
+unreal.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous(
+    ["/Engine/Maps/Templates", "/Game"], force_rescan=True)
+
 if unreal.EditorAssetLibrary.does_asset_exist(MAP):
     raise RuntimeError(f"{MAP} already exists")
 if not unreal.EditorAssetLibrary.duplicate_asset(TEMPLATE, MAP):

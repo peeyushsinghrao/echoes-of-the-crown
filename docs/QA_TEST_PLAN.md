@@ -25,7 +25,7 @@ These defect levels are separate from the task priorities in `TASKS.md`.
 
 | # | Item | Pass criterion | Task | Result |
 |---|---|---|---|---|
-| 1 | C++ compilation | Editor and Shipping targets, 0 errors | S0-04 | NOT TESTED: no compiler |
+| 1 | C++ compilation | Editor and Shipping targets, 0 errors | S0-04 | PASS: see `reports/2026-12-23_S0-04_FIRST_BUILD.md` |
 | 2 | Blender automation | Validator accepts good files and rejects each broken one | S0-05 | PASS: 38 tests, 0 failed. See `reports/2026-12-23_S0-05_BLENDER_EXPORT.md` |
 | 3 | Blender to Unreal | Scale, collision, material, skeleton, animation, reimport correct | S0-06 | NOT TESTED |
 | 4 | Playable character | Controllable in a packaged build | S0-09 | NOT TESTED |
@@ -40,7 +40,7 @@ These defect levels are separate from the task priorities in `TASKS.md`.
 | 13 | Environment | All actors can move through it | S0-15 | NOT TESTED |
 | 14 | Cinematic | In and out without a jump | S0-16 | NOT TESTED |
 | 15 | Packaged build | Shipping build starts from a clean folder | S0-17 | NOT TESTED |
-| 16 | Performance | Measured average and worst frame time, memory, VRAM | S0-07, S0-18 | NOT TESTED |
+| 16 | Performance | Measured average and worst frame time, memory, VRAM | S0-07, S0-18 | PARTIAL: empty map measured |
 | 17 | Backup and recovery | Restored copy compiles and opens | S0-19 | NOT TESTED |
 
 The numeric limits are working values, mostly adapted from the blueprint PDF. Change them only with a recorded reason.

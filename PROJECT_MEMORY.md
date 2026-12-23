@@ -4,10 +4,10 @@ Evolving knowledge for the next session. Rules are in `CLAUDE.md`, decisions in 
 
 ## Current state (2026-12-23)
 
-- **Stage A, before Stage 0.** No game code, Unreal project or production asset exists.
+- **Stage A, Stage 0 has started.** The empty C++ project compiles, passes its test, packages and runs. No gameplay or production asset exists.
 - Work is on the local branch `claude/studio-initialization`. It has not been pushed: this PC has no GitHub login, and F-02 (private repository) should come first.
 - S0-05, the Blender export checker, is done.
-- **Next action:** finish S0-01 (Visual Studio), then S0-02 and S0-04.
+- **Next action:** S0-06 (Blender to Unreal transfer) and S0-09 (playable character).
 
 ## Development PC
 
@@ -20,7 +20,7 @@ Evolving knowledge for the next session. Rules are in `CLAUDE.md`, decisions in 
 | Storage | One 512 GB NVMe drive. Free: C: 58 GB, D: 96 GB |
 | Unreal | 5.4.4 at `D:\UE_5.4`. The project engine (D-006). Do not install 5.6 (D-005). |
 | Blender | 5.2.5 LTS in `D:\Tools & Utilities`, not on PATH |
-| Compiler | **None** |
+| Compiler | Visual Studio 2022 17.14, MSVC 14.38 and 14.44, SDK 10.0.22621 |
 | Git | 2.56.1 with LFS. GitHub CLI not installed. |
 | Other | Python 3.13, Node 26, uv, .NET 8 runtime. No ffmpeg or CMake on PATH. |
 
@@ -28,7 +28,8 @@ C: and D: are on the same physical drive, so copying between them is not a backu
 
 ## Technical lessons
 
-- The Unreal project files and `Tools/Build/build.ps1` were written before a compiler existed. **Not compiled yet.** Next: compile, create the start map with `Tools/Unreal/create_boot_map.py`, test, package.
+- Scripts that run Unreal without its window must scan the asset registry first, or engine assets are not found.
+- Unreal rewrites `Config/*.ini` when it runs. Review those files before each commit. It once added a security token through the AndroidFileServer plugin, which is now disabled.
 - An open Unreal Editor blocks command-line builds. Close it first.
 - Claude's shell cannot open the GitHub sign-in window. The Founder signs in once from a normal PowerShell window.
 - PowerShell sessions opened before Git was installed cannot find `git`. Git Bash can.
@@ -68,6 +69,8 @@ C: and D: are on the same physical drive, so copying between them is not a backu
 | UE 5.4 lacks features the research relies on | Medium | `docs/AAA_RESEARCH.md` lists them |
 
 ## Session log
+
+**2026-12-23, first build.** Installed Visual Studio, then compiled, tested, packaged and launched the project. Measured an empty map. GitHub sign-in and the private setting are postponed by the Founder, so commits exist only on this PC.
 
 **2026-12-23, engine.** The Founder said not to install UE 5.6. Checked that the installed 5.4.4 covers the Stage 0 prototypes. The Founder then confirmed 5.4.4 as the project engine (D-006).
 

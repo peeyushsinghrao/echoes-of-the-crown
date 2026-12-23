@@ -22,13 +22,13 @@ This file is the task board and the Stage 0 plan. Pass criteria are in `docs/QA_
 
 | ID | Task | Phase | Depends on | Priority | Status |
 |---|---|---|---|---|---|
-| S0-01 | Install the C++ toolchain | P24.01 | None | P0 | IN PROGRESS |
+| S0-01 | Install the C++ toolchain | P24.01 | None | P0 | DONE |
 | S0-02 | Confirm and pin the engine | P24.01 | None | P0 | DONE |
-| S0-03 | Source control and backup setup | P24.02 | GitHub login, F-02 | P0 | BLOCKED |
-| S0-04 | C++ project that compiles and packages | P12.01, P24.03 | S0-01, S0-02 | P0 | IN PROGRESS |
+| S0-03 | Source control and backup setup | P24.02 | GitHub login, F-02 | P0 | BLOCKED, Founder will do both later |
+| S0-04 | C++ project that compiles and packages | P12.01, P24.03 | S0-01, S0-02 | P0 | DONE |
 | S0-05 | Blender export and validation tool | P21.02 | None | P1 | DONE |
 | S0-06 | Blender to Unreal transfer | P21.03 | S0-04, S0-05 | P0 | BACKLOG |
-| S0-07 | Early performance check on this PC | P23.01 | S0-04 | P0 | BACKLOG |
+| S0-07 | Early performance check on this PC | P23.01 | S0-04 | P0 | IN PROGRESS |
 | S0-08 | Unreal editor automation trial | P02.02 | S0-04 | P2 | BACKLOG |
 | S0-09 | Playable character, animation, movement, camera | P12.02, P12.03 | S0-04 | P0 | BACKLOG |
 | S0-10 | Two-player session | P16.01 | S0-09 | P0 | BACKLOG |
@@ -86,6 +86,7 @@ The skills' own Unreal reference is written for 5.8. Check every API against the
 
 - **Work:** Third-person C++ project `EchoesOfTheCrown`, one main module, one automated test, scripted compile and package.
 - **Owner:** unreal-specialist agent, Claude.
+- **Evidence:** `docs/reports/2026-12-23_S0-04_FIRST_BUILD.md`. Skills used: `/gamedev:unreal-cpp-gameplay`, `/gamedev:unreal-packaging`. `/test-setup` and `/code-review` were not used.
 - **Acceptance:** Editor and Shipping targets build with 0 errors. The test runner reports at least 1 test run and 0 failed. A packaged empty level starts outside the editor.
 
 | Order | Activate | Where and why | Expected output |
@@ -122,6 +123,7 @@ The skills' own Unreal reference is written for 5.8. Check every API against the
 
 - **Work:** Measure compile time, editor memory, cook time and frame time in an empty level and a small lit level with and without Lumen and Nanite.
 - **Owner:** performance-analyst agent.
+- **Progress:** Empty-map frame rates recorded in `docs/reports/2026-12-23_S0-04_FIRST_BUILD.md`. A scene with content is still needed.
 - **Acceptance:** Numbers recorded with settings. A recommendation for F-05.
 
 | Order | Activate | Where and why | Expected output |
