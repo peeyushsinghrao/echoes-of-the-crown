@@ -26,7 +26,7 @@ These defect levels are separate from the task priorities in `TASKS.md`.
 | # | Item | Pass criterion | Task | Result |
 |---|---|---|---|---|
 | 1 | C++ compilation | Editor and Shipping targets, 0 errors | S0-04 | NOT TESTED: no compiler |
-| 2 | Blender automation | Validator accepts good files and rejects each broken one | S0-05 | PARTIAL: headless export and re-import work, validator not written |
+| 2 | Blender automation | Validator accepts good files and rejects each broken one | S0-05 | PASS: 38 tests, 0 failed. See `reports/2026-12-23_S0-05_BLENDER_EXPORT.md` |
 | 3 | Blender to Unreal | Scale, collision, material, skeleton, animation, reimport correct | S0-06 | NOT TESTED |
 | 4 | Playable character | Controllable in a packaged build | S0-09 | NOT TESTED |
 | 5 | Animation | Idle, walk, run and turn blend without popping | S0-09 | NOT TESTED |

@@ -26,7 +26,7 @@ This file is the task board and the Stage 0 plan. Pass criteria are in `docs/QA_
 | S0-02 | Install and pin UE 5.6 | P24.01 | F-01 | P0 | BLOCKED |
 | S0-03 | Source control and backup setup | P24.02 | GitHub login, F-02 | P0 | BLOCKED |
 | S0-04 | C++ project that compiles and packages | P12.01, P24.03 | S0-01, S0-02 | P0 | BACKLOG |
-| S0-05 | Blender export and validation tool | P21.02 | None | P1 | READY |
+| S0-05 | Blender export and validation tool | P21.02 | None | P1 | DONE |
 | S0-06 | Blender to Unreal transfer | P21.03 | S0-04, S0-05 | P0 | BACKLOG |
 | S0-07 | Early performance check on this PC | P23.01 | S0-04 | P0 | BACKLOG |
 | S0-08 | Unreal editor automation trial | P02.02 | S0-04 | P2 | BACKLOG |
@@ -97,8 +97,9 @@ The skills' own Unreal reference is written for 5.8. Check every API against the
 ### S0-05: Blender export and validation tool
 
 - **Work:** `Tools/Blender/export_batch.py`: checks units, transforms, names, UVs, collision names and skeleton root, exports FBX, writes a JSON manifest.
-- **Owner:** technical-artist agent, Claude.
+- **Owner:** Claude.
 - **Acceptance:** Good test files pass. Each deliberately broken file fails with a clear message and a non-zero exit code.
+- **Evidence:** `docs/reports/2026-12-23_S0-05_BLENDER_EXPORT.md`, 38 tests run, 0 failed.
 
 | Order | Activate | Where and why | Expected output |
 |---|---|---|---|

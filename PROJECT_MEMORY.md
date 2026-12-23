@@ -6,7 +6,8 @@ Evolving knowledge for the next session. Rules are in `CLAUDE.md`, decisions in 
 
 - **Stage A, before Stage 0.** No game code, Unreal project or production asset exists.
 - Work is on the local branch `claude/studio-initialization`. It has not been pushed: this PC has no GitHub login, and F-02 (private repository) should come first.
-- **Next action:** Founder answers F-01 and F-02. Then S0-01 to S0-04. S0-05 can start now.
+- S0-05, the Blender export checker, is done.
+- **Next action:** Founder answers F-01 and F-02. Every remaining Stage 0 task needs UE 5.6, the compiler or the GitHub login.
 
 ## Development PC
 
@@ -64,5 +65,7 @@ C: and D: are on the same physical drive, so copying between them is not a backu
 | Previous conversations are unavailable | Medium | Founder exports the text files |
 
 ## Session log
+
+**2026-12-23, S0-05.** Built and tested `Tools/Blender/export_batch.py`. UE 5.6, the compiler and the GitHub login were still missing, and the repository was still public.
 
 **2026-12-23, onboarding.** Read the documents and both PDFs, audited the PC and skills, corrected versions, repaired the skill installation, created the records and planned Stage 0. Not done: Unreal compile, push, reading earlier conversations and visual references.
