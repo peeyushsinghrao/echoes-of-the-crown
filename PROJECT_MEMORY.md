@@ -7,7 +7,7 @@ Evolving knowledge for the next session. Rules are in `CLAUDE.md`, decisions in 
 - **Stage A, Stage 0 has started.** The empty C++ project compiles, passes its test, packages and runs. No gameplay or production asset exists.
 - Work is on the local branch `claude/studio-initialization`. It has not been pushed: this PC has no GitHub login, and F-02 (private repository) should come first.
 - S0-05, the Blender export checker, is done.
-- **Next action:** S0-06 (Blender to Unreal transfer) and S0-09 (playable character).
+- **Next action:** S0-09 (playable character).
 
 ## Development PC
 
@@ -34,7 +34,8 @@ C: and D: are on the same physical drive, so copying between them is not a backu
 - Claude's shell cannot open the GitHub sign-in window. The Founder signs in once from a normal PowerShell window.
 - PowerShell sessions opened before Git was installed cannot find `git`. Git Bash can.
 - Call Blender by its full path, in quotes, with `--background --factory-startup --python-exit-code 1`.
-- FBX settings that kept a cube at 1.0 m on re-import into Blender: `apply_scale_options='FBX_SCALE_ALL'`, `axis_forward='-Z'`, `axis_up='Y'`, `add_leaf_bones=False`. Not yet tested in Unreal.
+- Export FBX in centimetres. In metres, Unreal shows models 100 times too small or puts a scale of 100 on the top bone. `export_batch.py` handles this. Do not use the blueprint's settings by hand.
+- Without its window, Unreal does not load every editor module. `StaticMeshEditorSubsystem` is missing, so read mesh properties directly.
 - The studio skills need `.claude/docs`, `.claude/scripts` and `project.yaml` in the repository, plus `yaml-helper.sh` in the user-level `.claude/hooks` folder.
 - Epic's Unreal MCP needs UE 5.8 or later. UnrealClaude targets 5.7. The Flopperam plugin needs 5.5. None of them work with this project's 5.4.4, so use editor Python.
 - FlowGraph 2.1 is the last release that supports UE 5.4. Pin it if FlowGraph is chosen.
@@ -69,6 +70,8 @@ C: and D: are on the same physical drive, so copying between them is not a backu
 | UE 5.4 lacks features the research relies on | Medium | `docs/AAA_RESEARCH.md` lists them |
 
 ## Session log
+
+**2026-12-23, S0-06.** Built and tested the import tool. Found and fixed the unit fault in the blueprint's export settings.
 
 **2026-12-23, first build.** Installed Visual Studio, then compiled, tested, packaged and launched the project. Measured an empty map. GitHub sign-in and the private setting are postponed by the Founder, so commits exist only on this PC.
 

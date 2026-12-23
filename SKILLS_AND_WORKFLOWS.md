@@ -19,6 +19,7 @@ Which skills are installed, how to activate them, which ones suit this game, and
 
 ## Rules for this project
 
+- **Claude starts the needed skills itself** (Founder decision D-010). For the Founder-only commands above, Claude does the same work directly or says when the command is worth typing.
 - Review this file and section 40 of `PRODUCTION_PHASES.md` at the start of each phase.
 - Name the skills used in the task's evidence when it closes.
 - The engine is UE 5.4.4. The gamedev Unreal skills cover UE 5 in general, and the studio engine reference is written for 5.8. Check API names against the installed headers.

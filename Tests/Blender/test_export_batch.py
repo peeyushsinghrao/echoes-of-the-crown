@@ -214,7 +214,9 @@ class SkeletalRules(Base):
     def test_good(self):
         skeletal_scene()
         assets, _ = self.check()
-        self.assertEqual(export_batch.describe(assets[0])["bones"], 2)
+        info = export_batch.describe(assets[0])
+        self.assertEqual(info["bones"], ["pelvis", "spine_01"])
+        self.assertEqual(info["bounds_m"], [[-0.5] * 3, [0.5] * 3])
 
     def test_no_armature(self):
         cube("SK_Dummy")

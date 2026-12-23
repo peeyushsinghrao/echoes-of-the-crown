@@ -15,6 +15,7 @@ Record of Founder decisions and open decision requests. The latest explicit Foun
 | D-007 | 2026-12-23 | Claude may install Visual Studio 2022 with the C++ tools. | Founder, chat | Task S0-01. |
 | D-008 | 2026-12-23 | Claude may push to the GitHub repository. The Founder will make it private. | Founder, chat | Work goes to the `claude/studio-initialization` branch. |
 | D-009 | 2026-12-23 | Continue without the missing conversation files and visual references. | Founder, chat | The two research PDFs are the only original research used. |
+| D-010 | 2026-12-23 | Claude starts every needed skill by itself. The Founder does not have to activate skills. | Founder, chat | The command tables stay as a reference and as evidence of what was used. |
 
 The seven foundation documents still carry the status "Draft, awaiting Founder approval".
 

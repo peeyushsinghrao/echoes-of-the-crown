@@ -7,6 +7,9 @@
 Nothing is exported if any asset has an error. The .blend file is never saved.
 Exit codes: 0 = passed, 1 = validation failed, 2 = usage or internal error.
 
+The FBX files are written in centimetres, Unreal's unit. An FBX in metres reaches Unreal either
+100 times too small or with a scale of 100 on the top bone, which every attached object inherits.
+
 Conventions
     SM_Name                 static mesh, one FBX each, together with its collision
     SK_Name                 skeletal mesh, child of an armature object named "root"
@@ -22,11 +25,12 @@ from datetime import datetime, timezone
 
 import bmesh
 import bpy
+from mathutils import Matrix
 
 MESH_NAME = re.compile(r"^(SM|SK)_[A-Z][A-Za-z0-9]*(_[A-Za-z0-9]+)*$")
 COLLISION_PREFIX = re.compile(r"^(UBX|USP|UCP|UCX)_")
 COLLISION_NAME = re.compile(r"^(UBX|USP|UCP|UCX)_(.+)_(\d{2,})$")
-ARMATURE_NAME = "root"  # Provisional until the Unreal import test (S0-06).
+ARMATURE_NAME = "root"  # Unreal turns the armature object into the top bone.
 MAX_INFLUENCES = 8
 TOLERANCE = 1e-4
 
@@ -191,16 +195,54 @@ def validate(scene, require_collision=False):
 def describe(asset):
     obj = asset["object"]
     obj.data.calc_loop_triangles()
+    points = [obj.matrix_world @ v.co for v in obj.data.vertices]
     return {
         "asset_id": obj.name,
         "asset_type": "SkeletalMesh" if asset["armature"] else "StaticMesh",
         "triangles": len(obj.data.loop_triangles),
         "size_m": [round(v, 4) for v in obj.dimensions],
+        "bounds_m": [[round(f(c), 4) for c in zip(*points)] for f in (min, max)],
         "materials": [s.material.name for s in obj.material_slots],
         "uv_maps": len(obj.data.uv_layers),
-        "bones": len(asset["armature"].data.bones) if asset["armature"] else 0,
+        "bones": sorted(b.name for b in asset["armature"].data.bones if b.use_deform) if asset["armature"] else [],
         "collision": [c.name for c in asset["collision"]],
     }
+
+
+def curves(action):
+    for layer in action.layers:
+        for strip in layer.strips:
+            for bag in strip.channelbags:
+                yield from bag.fcurves
+
+
+def to_centimetres(assets):
+    """Rescale the loaded scene, in memory only. Validation guarantees applied rotation and scale."""
+    factor = 100.0
+    meshes = [o for a in assets for o in (a["object"], *a["collision"])]
+    armatures = {a["armature"] for a in assets if a["armature"]}
+    places = {o: o.matrix_world.translation * factor for o in meshes}
+    for data in {o.data for o in meshes}:
+        data.transform(Matrix.Scale(factor, 4), shape_keys=True)
+    for arm in armatures:
+        arm.data.transform(Matrix.Scale(factor, 4))
+        for bone in arm.pose.bones:
+            bone.location *= factor
+    for obj, place in places.items():
+        if obj.parent in armatures:
+            obj.matrix_parent_inverse = Matrix.Identity(4)
+        else:
+            obj.parent = None
+        obj.matrix_basis = Matrix.Translation(place)
+    for action in bpy.data.actions:
+        for curve in curves(action):
+            if curve.data_path.endswith("location"):
+                for key in curve.keyframe_points:
+                    for point in (key.co, key.handle_left, key.handle_right):
+                        point.y *= factor
+                curve.update()
+    bpy.context.scene.unit_settings.scale_length = 1 / factor
+    bpy.context.view_layer.update()
 
 
 def export(asset, out_dir):
@@ -259,11 +301,11 @@ def main(argv):
     passed = not rep.errors
     entries = []
     if passed:
-        for asset in assets:
-            entry = describe(asset)
-            if not args.check_only:
+        entries = [describe(asset) for asset in assets]
+        if not args.check_only:
+            to_centimetres(assets)
+            for entry, asset in zip(entries, assets):
                 entry.update(export(asset, out_dir))
-            entries.append(entry)
     manifest = {
         "source_file": os.path.basename(bpy.data.filepath),
         "blender": bpy.app.version_string,

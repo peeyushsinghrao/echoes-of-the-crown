@@ -27,7 +27,7 @@ This file is the task board and the Stage 0 plan. Pass criteria are in `docs/QA_
 | S0-03 | Source control and backup setup | P24.02 | GitHub login, F-02 | P0 | BLOCKED, Founder will do both later |
 | S0-04 | C++ project that compiles and packages | P12.01, P24.03 | S0-01, S0-02 | P0 | DONE |
 | S0-05 | Blender export and validation tool | P21.02 | None | P1 | DONE |
-| S0-06 | Blender to Unreal transfer | P21.03 | S0-04, S0-05 | P0 | BACKLOG |
+| S0-06 | Blender to Unreal transfer | P21.03 | S0-04, S0-05 | P0 | DONE |
 | S0-07 | Early performance check on this PC | P23.01 | S0-04 | P0 | IN PROGRESS |
 | S0-08 | Unreal editor automation trial | P02.02 | S0-04 | P2 | BACKLOG |
 | S0-09 | Playable character, animation, movement, camera | P12.02, P12.03 | S0-04 | P0 | BACKLOG |
@@ -112,6 +112,7 @@ The skills' own Unreal reference is written for 5.8. Check every API against the
 
 - **Work:** One static mesh with collision, one skeletal mesh, one animation, one material set. Import, change, reimport.
 - **Owner:** technical-artist agent.
+- **Evidence:** `docs/reports/2026-12-23_S0-06_BLENDER_TO_UNREAL.md`, 15 checks, 0 failed.
 - **Acceptance:** 1 m in Blender is 100 cm in Unreal. Collision, materials, skeleton and animation are correct. Reimport keeps assigned materials.
 
 | Order | Activate | Where and why | Expected output |

@@ -39,7 +39,7 @@ Run them again, adding `-- StaticRules SkeletalRules` or `-- CommandLine` for on
 
 ## Limits
 
-- The FBX settings and the armature name `root` come from the blueprint and are provisional until S0-06.
-- Animation export is switched on when the file contains actions, but no test covers it yet.
+- S0-06 later changed the export to centimetres and confirmed the armature name `root`.
+- Animation export is covered by the S0-06 transfer test.
 - Texture files, texel density, LODs and overlapping UVs are not checked.
 - Claude did this work directly. The tools-programmer agent and the live Blender connection were not used, because the tests run without a window.
