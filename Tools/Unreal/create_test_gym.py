@@ -1,11 +1,17 @@
 """Build /Game/Echoes/Levels/L_TestGym, the grey room for testing movement and camera. Sizes in cm."""
+import math
+import os
+
 import unreal
 
 MAP, BASE = "/Game/Echoes/Levels/L_TestGym", "/Game/Echoes/Levels/L_Boot"
 lib = unreal.EditorAssetLibrary
 unreal.AssetRegistryHelpers.get_asset_registry().scan_paths_synchronous(["/Game", "/Engine/BasicShapes"], force_rescan=True)
 if lib.does_asset_exist(MAP):
-    raise RuntimeError(f"{MAP} already exists. Delete it first to rebuild it")
+    if os.environ.get("ECHOES_REBUILD") != "1":
+        raise RuntimeError(f"{MAP} already exists. Set ECHOES_REBUILD=1 to rebuild it")
+    if not lib.delete_asset(MAP):
+        raise RuntimeError(f"Could not delete {MAP}")
 if not lib.duplicate_asset(BASE, MAP):
     raise RuntimeError(f"Could not copy {BASE}")
 world = unreal.EditorLoadingAndSavingUtils.load_map(MAP)
@@ -24,6 +30,34 @@ def block(name, centre, size, pitch=0.0):
     a.static_mesh_component.set_static_mesh(cube)
     a.static_mesh_component.set_material(0, grid)
     a.set_actor_scale3d(unreal.Vector(*(s / 100 for s in size)))
+    return a
+
+
+def responses(actor, **channels):
+    for name, response in channels.items():
+        actor.static_mesh_component.set_collision_response_to_channel(
+            getattr(unreal.CollisionChannel, f"ECC_{name.upper()}"), getattr(unreal.CollisionResponseType, f"ECR_{response.upper()}"))
+
+
+def stairs(x0, y, steps=10, rise=18.0, tread=30.0, width=300.0, landing=300.0):
+    """Visible steps that the body ignores, and a hidden ramp it walks on.
+
+    Climbing visible steps makes the body jump up every step. The ramp runs along the step edges, so the
+    body glides, and the foot placement in the animation puts the feet on the visible steps.
+    """
+    top = steps * rise
+    for i in range(steps):
+        responses(block(f"Stair_Step_{i + 1:02d}", (x0 + tread * (i + 0.5), y, rise * (i + 1) / 2), (tread, width, rise * (i + 1))), pawn="ignore")
+    start, end = x0 - tread, x0 + tread * (steps - 1)  # the ramp meets the floor one tread before the first step
+    block("Stair_Landing", (end + (tread + landing) / 2, y, top / 2), (tread + landing, width, top))
+    angle = math.atan2(top, end - start)
+    thick = 200.0  # deep enough to fill the space under the ramp, so the stairs are solid from the side
+    length = math.hypot(end - start, top)
+    middle_x, middle_z = (start + end) / 2, top / 2
+    ramp = block("Stairs_Collision", (middle_x + thick / 2 * math.sin(angle), y, middle_z - thick / 2 * math.cos(angle)),
+                 (length, width, thick), pitch=math.degrees(angle))
+    responses(ramp, visibility="ignore", camera="ignore")
+    ramp.set_actor_hidden_in_game(True)
 
 
 block("Floor", (1000, 0, -50), (5000, 4000, 100))
@@ -36,8 +70,7 @@ block("Door_Right", (1500, 1000, 150), (40, 2000, 300))
 block("Door_Top", (1500, -60, 260), (40, 120, 80))
 block("Pillar", (600, 700, 200), (80, 80, 400))
 block("Ramp", (400, -1300, 60), (800, 300, 20), pitch=20.0)
-for i in range(6):
-    block(f"Step_{i + 1}", (2300 + i * 40, 1000, 10 + i * 10), (40, 300, 20 + i * 20))
+stairs(2200, 1000)
 block("Low_Tunnel_Roof", (2500, -1000, 260), (600, 300, 40))  # camera under a low roof
 
 start = actors.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(0, 0, 100), unreal.Rotator(0, 0, 0))

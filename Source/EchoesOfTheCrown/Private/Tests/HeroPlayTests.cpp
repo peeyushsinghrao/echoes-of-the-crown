@@ -8,6 +8,8 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "Editor.h"
 #include "Editor/EditorPerformanceSettings.h"
+#include "Engine/StaticMeshActor.h"
+#include "EngineUtils.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/InputSettings.h"
@@ -142,9 +144,75 @@ namespace
 			Steps.Add({ Seconds, MoveTemp(Begin), MoveTemp(Tick), MoveTemp(End) });
 		}
 
+		/** Height of a foot's ball above the visible surface under it. */
+		double FootGap(FName Bone) const
+		{
+			const FVector Foot = Hero->GetMesh()->GetSocketLocation(Bone);
+			FCollisionQueryParams Query;
+			Query.AddIgnoredActor(Hero);
+			FHitResult Hit;
+			return Hero->GetWorld()->LineTraceSingleByChannel(Hit, Foot + FVector(0, 0, 50), Foot - FVector(0, 0, 100), ECC_Visibility, Query)
+				? Foot.Z - Hit.ImpactPoint.Z : 999.0;
+		}
+
+		/**
+		 * On the stairs, records how far the body strays from a straight climb along the step edges, which
+		 * rises 0.6 cm per cm from x = 2170. A smooth climb keeps a constant distance, so the spread stays
+		 * near 0. Climbing the steps themselves made it swing by about 4 cm on 2026-12-24, at any frame rate.
+		 * The camera is checked for sudden jumps in a single frame.
+		 */
+		void TrackClimb()
+		{
+			const FVector Place = Hero->GetActorLocation();
+			const double View = Hero->GetFollowCamera()->GetComponentLocation().Z;
+			if (Place.X > 2200.0 && Place.X < 2440.0)
+			{
+				const double Offset = Place.Z - 0.6 * (Place.X - 2170.0);
+				OffsetLow = FMath::Min(OffsetLow, Offset);
+				OffsetHigh = FMath::Max(OffsetHigh, Offset);
+			}
+			if (bTracking)
+			{
+				ViewJump = FMath::Max(ViewJump, FMath::Abs(View - LastView) - 0.6 * FVector::Dist2D(Place, LastPlace));
+			}
+			bTracking = true;
+			LastPlace = Place;
+			LastView = View;
+		}
+
+		double Spread() const { return OffsetHigh - OffsetLow; }
+
+		void StartClimb()
+		{
+			Place(FVector(1900.0, 1000.0, 98.0));
+			bTracking = false;
+			ViewJump = 0.0;
+			OffsetLow = MAX_dbl;
+			OffsetHigh = -MAX_dbl;
+			Hold(EKeys::LeftShift);
+			Hold(EKeys::W);
+		}
+
+		/** Largest swing around a straight climb, and largest camera jump, counted as smooth. Measured: 0.0 with the ramp, about 4 without. */
+		static constexpr double SmoothClimb = 1.0;
+
+		void UseRealSteps()
+		{
+			for (TActorIterator<AStaticMeshActor> It(Hero->GetWorld()); It; ++It)
+			{
+				if (It->GetActorLabel().StartsWith(TEXT("Stair_Step_")))
+				{
+					It->GetStaticMeshComponent()->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
+				}
+				else if (It->GetActorLabel() == TEXT("Stairs_Collision"))
+				{
+					It->SetActorEnableCollision(false);
+				}
+			}
+		}
+
 		void AddSteps()
 		{
-			// Without graphics nothing is visible, and invisible meshes do not update their bones.
 			Add(1.0, [this] { Hero->GetMesh()->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones; }, [this]
 			{
 				Picture(TEXT("1_standing.png"));
@@ -152,12 +220,26 @@ namespace
 				Test->TestNotNull(TEXT("has a body"), Hero->GetMesh()->GetSkeletalMeshAsset());
 				Test->TestNotNull(TEXT("has animation"), Hero->GetMesh()->GetAnimInstance());
 				Near(TEXT("camera distance in the open"), CameraDistance(), Hero->GetCameraBoom()->TargetArmLength, 2.0);
+				FlatGap[0] = FootGap(TEXT("foot_l"));
+				FlatGap[1] = FootGap(TEXT("ball_l"));
+				FlatGap[2] = FootGap(TEXT("foot_r"));
+				FlatGap[3] = FootGap(TEXT("ball_r"));
+				Test->TestTrue(FString::Printf(TEXT("feet rest on flat floor (%.1f and %.1f cm above it)"), FlatGap[1], FlatGap[3]),
+					FMath::Abs(FlatGap[1]) < 15.0 && FMath::Abs(FlatGap[3]) < 15.0);
 			});
-			Add(1.2, [this] { Hold(EKeys::W); FootLow = MAX_dbl; FootHigh = -MAX_dbl; }, [this]
+
+			// Keyboard: W walks, Shift with W runs.
+			Add(1.2, [this] { Hold(EKeys::W); }, [this]
 			{
-				Picture(TEXT("2_running.png"));
-				Near(TEXT("run speed"), Speed(), Hero->GetRunSpeed(), 5.0);
+				Picture(TEXT("2_walking.png"));
+				Near(TEXT("W walks"), Speed(), Hero->GetWalkSpeed(), 5.0);
 				Heading(TEXT("W"), CameraAxis(EAxis::X));
+			});
+			Add(0.6, [] {}, [this] { Near(TEXT("speed after letting go"), Speed(), 0.0, 1.0); });
+			Add(1.2, [this] { Hold(EKeys::LeftShift); Hold(EKeys::W); FootLow = MAX_dbl; FootHigh = -MAX_dbl; }, [this]
+			{
+				Picture(TEXT("3_running.png"));
+				Near(TEXT("Shift and W run"), Speed(), Hero->GetRunSpeed(), 5.0);
 				Test->TestTrue(FString::Printf(TEXT("feet move while running (%.1f cm)"), FootHigh - FootLow), FootHigh - FootLow > 10.0);
 			}, [this]
 			{
@@ -165,29 +247,45 @@ namespace
 				FootLow = FMath::Min(FootLow, Foot);
 				FootHigh = FMath::Max(FootHigh, Foot);
 			});
-			Add(0.6, [] {}, [this] { Near(TEXT("speed after letting go"), Speed(), 0.0, 1.0); });
-			Add(1.2, [this] { Hold(EKeys::LeftControl); Hold(EKeys::S); }, [this]
+			// Running starts gently instead of jumping straight to full speed.
+			Add(0.6, [] {}, [] {});
+			Add(0.15, [this] { Hold(EKeys::LeftShift); Hold(EKeys::W); }, [this]
 			{
-				Near(TEXT("walk speed"), Speed(), Hero->GetWalkSpeed(), 5.0);
+				Test->TestTrue(FString::Printf(TEXT("run builds up from walking (%.0f cm/s after 0.15 s)"), Speed()), Speed() < Hero->GetRunSpeed() - 50.0);
+			});
+			Add(0.6, [] {}, [this] { Near(TEXT("speed after letting go of a run"), Speed(), 0.0, 1.0); });
+			Add(1.2, [this] { Hold(EKeys::S); }, [this]
+			{
+				Near(TEXT("S walks"), Speed(), Hero->GetWalkSpeed(), 5.0);
 				Heading(TEXT("S"), -CameraAxis(EAxis::X));
 			});
-			Add(1.0, [this] { Hold(EKeys::LeftControl); Hold(EKeys::W); Hold(EKeys::D); }, [this]
+			Add(1.0, [this] { Hold(EKeys::W); Hold(EKeys::D); }, [this]
 			{
-				Picture(TEXT("3_walking_diagonally.png"));
 				Near(TEXT("diagonal walk speed"), Speed(), Hero->GetWalkSpeed(), 5.0);
 				Heading(TEXT("W and D"), (CameraAxis(EAxis::X) + CameraAxis(EAxis::Y)).GetSafeNormal());
 			});
-			Add(1.0, [this] { Hold(EKeys::A); }, [this]
+			Add(1.2, [this] { Hold(EKeys::LeftShift); Hold(EKeys::A); }, [this]
 			{
-				Near(TEXT("run speed after releasing the walk key"), Speed(), Hero->GetRunSpeed(), 5.0);
+				Near(TEXT("Shift and A run"), Speed(), Hero->GetRunSpeed(), 5.0);
 				Heading(TEXT("A"), -CameraAxis(EAxis::Y));
 			});
-			// 0.6 on the stick is half way between the 0.2 dead zone and full tilt.
-			Add(1.0, [] {}, [this]
+
+			// Gamepad: the stick walks, a click on the stick runs until the hero stops. Start in the open, away from walls.
+			Add(1.0, [this] { Place(FVector(-500.0, 0.0, 98.0)); }, [this]
 			{
-				Near(TEXT("half stick speed"), Speed(), Hero->GetRunSpeed() * 0.5, 10.0);
+				Near(TEXT("half stick walks at half speed"), Speed(), Hero->GetWalkSpeed() * 0.5, 10.0);
 				Heading(TEXT("stick up"), CameraAxis(EAxis::X));
 			}, [this] { Axis(EKeys::Gamepad_LeftY, 0.6, true); });
+			Add(0.6, [this] { Axis(EKeys::Gamepad_LeftY, 0.0, true); }, [] {});
+			Add(1.2, [this] { Hold(EKeys::Gamepad_LeftThumbstick); }, [this]
+			{
+				Near(TEXT("stick click runs"), Speed(), Hero->GetRunSpeed(), 5.0);
+			}, [this] { Axis(EKeys::Gamepad_LeftY, 1.0, true); });
+			Add(0.6, [this] { Axis(EKeys::Gamepad_LeftY, 0.0, true); }, [] {});
+			Add(1.2, [] {}, [this]
+			{
+				Near(TEXT("after stopping, the stick walks again"), Speed(), Hero->GetWalkSpeed(), 5.0);
+			}, [this] { Axis(EKeys::Gamepad_LeftY, 1.0, true); });
 			Add(0.6, [this] { Axis(EKeys::Gamepad_LeftY, 0.0, true); }, [] {});
 
 			Add(0.5, [this] { Player->SetControlRotation(FRotator::ZeroRotator); }, [this]
@@ -221,6 +319,36 @@ namespace
 			{
 				Near(TEXT("camera distance after leaving the wall"), CameraDistance(), Hero->GetCameraBoom()->TargetArmLength, 2.0);
 			});
+
+			// Stairs: 10 steps of 18 cm from x = 2200, landing at 180 cm from x = 2470.
+			Add(1.6, [this] { StartClimb(); }, [this]
+			{
+				Test->TestTrue(FString::Printf(TEXT("runs up the stairs to the landing (x = %.0f, z = %.0f)"), Hero->GetActorLocation().X, Hero->GetActorLocation().Z),
+					Hero->GetActorLocation().X > 2470.0 && FMath::Abs(Hero->GetActorLocation().Z - (180.0 + Hero->GetSimpleCollisionHalfHeight())) < 5.0);
+				Test->TestTrue(FString::Printf(TEXT("body rises smoothly (swing %.1f cm)"), Spread()), Spread() < SmoothClimb);
+				Test->TestTrue(FString::Printf(TEXT("camera rises smoothly (largest jump %.1f cm)"), ViewJump), ViewJump < SmoothClimb);
+				Test->AddInfo(FString::Printf(TEXT("MEASURED climb with ramp: body swing %.1f cm, largest camera jump %.1f cm"), Spread(), ViewJump));
+			}, [this] { TrackClimb(); });
+			Add(1.5, [this] { Place(FVector(2320.0, 1000.0, 230.0)); }, [this]
+			{
+				Picture(TEXT("5_on_the_stairs.png"));
+				// Without foot placement a foot would be up to one step (18 cm) off. The simple placeholder placement
+				// leaves about 4 cm, recorded as a known limitation, so 6 cm separates the two.
+				const TCHAR* Bones[] = { TEXT("foot_l"), TEXT("ball_l"), TEXT("foot_r"), TEXT("ball_r") };
+				for (int32 i = 0; i < 4; ++i)
+				{
+					const double Gap = FootGap(Bones[i]);
+					Test->AddInfo(FString::Printf(TEXT("MEASURED %s: %.1f cm above its step, %.1f on flat floor"), Bones[i], Gap, FlatGap[i]));
+					Test->TestTrue(FString::Printf(TEXT("%s rests on its step (%.1f cm above it, %.1f on flat floor)"), Bones[i], Gap, FlatGap[i]),
+						FMath::Abs(Gap - FlatGap[i]) < 6.0);
+				}
+			});
+			// Proof that the measurement works: with the ramp removed, the old jumpy climb must be caught.
+			Add(1.6, [this] { UseRealSteps(); StartClimb(); }, [this]
+			{
+				Test->TestTrue(FString::Printf(TEXT("without the hidden ramp the body climbs in steps (swing %.1f cm)"), Spread()), Spread() > 2.0);
+				Test->AddInfo(FString::Printf(TEXT("MEASURED climb without ramp: body swing %.1f cm"), Spread()));
+			}, [this] { TrackClimb(); });
 		}
 
 		FAutomationTestBase* Test;
@@ -233,6 +361,13 @@ namespace
 		double Elapsed = 0.0;
 		double FootLow = 0.0;
 		double FootHigh = 0.0;
+		double FlatGap[4] = { 0.0, 0.0, 0.0, 0.0 };
+		FVector LastPlace = FVector::ZeroVector;
+		double OffsetLow = 0.0;
+		double OffsetHigh = 0.0;
+		double LastView = 0.0;
+		double ViewJump = 0.0;
+		bool bTracking = false;
 		int32 Index = 0;
 		bool bStarted = false;
 		bool bThrottled = true;

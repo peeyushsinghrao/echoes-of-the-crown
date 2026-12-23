@@ -71,25 +71,33 @@ void AEchoesHeroCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 
 	UEnhancedInputComponent* Input = CastChecked<UEnhancedInputComponent>(PlayerInputComponent);
 	Input->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AEchoesHeroCharacter::Move);
+	Input->BindAction(MoveAction, ETriggerEvent::Completed, this, &AEchoesHeroCharacter::StopMoving);
 	Input->BindAction(LookAction, ETriggerEvent::Triggered, this, &AEchoesHeroCharacter::Look);
 	Input->BindAction(LookRateAction, ETriggerEvent::Triggered, this, &AEchoesHeroCharacter::LookRate);
-	Input->BindAction(WalkAction, ETriggerEvent::Started, this, &AEchoesHeroCharacter::StartWalking);
-	Input->BindAction(WalkAction, ETriggerEvent::Completed, this, &AEchoesHeroCharacter::StopWalking);
-	Input->BindAction(WalkAction, ETriggerEvent::Canceled, this, &AEchoesHeroCharacter::StopWalking);
+	Input->BindAction(RunAction, ETriggerEvent::Started, this, &AEchoesHeroCharacter::StartRunning);
+	Input->BindAction(RunAction, ETriggerEvent::Completed, this, &AEchoesHeroCharacter::StopRunning);
+	Input->BindAction(RunAction, ETriggerEvent::Canceled, this, &AEchoesHeroCharacter::StopRunning);
+	Input->BindAction(RunToggleAction, ETriggerEvent::Started, this, &AEchoesHeroCharacter::ToggleRunning);
 }
 
 void AEchoesHeroCharacter::Move(const FInputActionValue& Value)
 {
 	// Diagonal keys give a length of 1.41. Without the clamp, walking diagonally would be faster.
 	FVector2D Axis = Value.Get<FVector2D>().GetSafeNormal() * FMath::Min(Value.Get<FVector2D>().Size(), 1.0);
-	if (bWalkHeld)
-	{
-		// Scaling the input, not MaxWalkSpeed, keeps walking inside the movement prediction used in co-op.
-		Axis *= WalkSpeed / RunSpeed;
-	}
+	// Scaling the input, not MaxWalkSpeed, keeps walking inside the movement prediction used in co-op.
+	const float Target = (bRunHeld || bRunLatched) ? 1.f : 0.f;
+	RunBlend = FMath::Lerp(RunBlend, Target, 1.f - FMath::Exp(-RunBlendRate * GetWorld()->GetDeltaSeconds()));
+	Axis *= FMath::Lerp(WalkSpeed / RunSpeed, 1.f, RunBlend);
 	const FRotationMatrix Yaw(FRotator(0.0, GetControlRotation().Yaw, 0.0));
 	AddMovementInput(Yaw.GetUnitAxis(EAxis::X), Axis.Y);
 	AddMovementInput(Yaw.GetUnitAxis(EAxis::Y), Axis.X);
+}
+
+void AEchoesHeroCharacter::StopMoving()
+{
+	// Every new start begins at walking pace, and a toggled run ends when the hero stops.
+	RunBlend = 0.f;
+	bRunLatched = false;
 }
 
 void AEchoesHeroCharacter::Look(const FInputActionValue& Value)

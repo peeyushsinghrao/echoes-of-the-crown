@@ -35,11 +35,13 @@ protected:
 
 private:
 	void Move(const FInputActionValue& Value);
+	void StopMoving();
 	void Look(const FInputActionValue& Value);
 	void LookRate(const FInputActionValue& Value);
 	void TurnCamera(const FVector2D& Degrees);
-	void StartWalking() { bWalkHeld = true; }
-	void StopWalking() { bWalkHeld = false; }
+	void StartRunning() { bRunHeld = true; }
+	void StopRunning() { bRunHeld = false; }
+	void ToggleRunning() { bRunLatched = !bRunLatched; }
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<USpringArmComponent> CameraBoom;
@@ -71,8 +73,17 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputAction> LookRateAction;
 
+	/** Hold to run. Without it the hero walks. */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
-	TObjectPtr<UInputAction> WalkAction;
+	TObjectPtr<UInputAction> RunAction;
+
+	/** Press once to run until the hero stops. Holding a stick button down is tiring. */
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TObjectPtr<UInputAction> RunToggleAction;
+
+	/** How quickly walking turns into running and back. Higher is quicker. */
+	UPROPERTY(EditDefaultsOnly, Category = "Movement", meta = (ClampMin = "0.1"))
+	float RunBlendRate = 6.f;
 
 	/** Degrees per unit of mouse movement. */
 	UPROPERTY(EditDefaultsOnly, Category = "Input", meta = (ClampMin = "0"))
@@ -82,5 +93,8 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	FVector2D StickLookSpeed = FVector2D(180.0, 120.0);
 
-	bool bWalkHeld = false;
+	bool bRunHeld = false;
+	bool bRunLatched = false;
+	/** 0 is walking, 1 is running. Eased, so the hero speeds up and slows down instead of jumping between speeds. */
+	float RunBlend = 0.f;
 };

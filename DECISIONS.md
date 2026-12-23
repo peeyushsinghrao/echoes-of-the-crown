@@ -16,6 +16,7 @@ Record of Founder decisions and open decision requests. The latest explicit Foun
 | D-008 | 2026-12-23 | Claude may push to the GitHub repository. The Founder will make it private. | Founder, chat | Work goes to the `claude/studio-initialization` branch. |
 | D-009 | 2026-12-23 | Continue without the missing conversation files and visual references. | Founder, chat | The two research PDFs are the only original research used. |
 | D-010 | 2026-12-23 | Claude starts every needed skill by itself. The Founder does not have to activate skills. | Founder, chat | The command tables stay as a reference and as evidence of what was used. |
+| D-011 | 2026-12-24 | The hero walks by default and runs while Shift is held. Camera distance and mouse speed are right. | Founder, after playing the first build | Applied. Gamepad: a click on the left stick runs. |
 
 The seven foundation documents still carry the status "Draft, awaiting Founder approval".
 

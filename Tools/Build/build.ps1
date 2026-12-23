@@ -58,7 +58,7 @@ function Invoke-Test {
     Write-Host "TESTS run=$ran failed=$($r.failed) not_run=$($r.notRun)"
     $r.tests | ForEach-Object {
         Write-Host "  $($_.state) $($_.fullTestPath)"
-        $_.entries | Where-Object { $_.event.type -ne 'Info' } | ForEach-Object { Write-Host "    $($_.event.type): $($_.event.message)" }
+        $_.entries | Where-Object { $_.event.type -ne 'Info' -or $_.event.message -like 'MEASURED*' } | ForEach-Object { Write-Host "    $($_.event.type): $($_.event.message)" }
     }
     if ($ran -eq 0) { Stop-Build 'No tests ran' }
     if ($r.failed -gt 0 -or $r.notRun -gt 0) { Stop-Build 'Tests failed or did not run' }
