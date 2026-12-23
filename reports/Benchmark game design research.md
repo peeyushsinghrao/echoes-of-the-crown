@@ -175,13 +175,35 @@ Numbers in the "Do" column are our starting proposals to test, unless they carry
 
 **Smooth performance is part of polish.** Epic allots [4 milliseconds of each frame](https://dev.epicgames.com/documentation/unreal-engine/lumen-performance-guide-for-unreal-engine?lang=en-US) to its real-time lighting and fog for 60 frames a second on consoles [Dev]. A 60-frame game has 16.7 in total, and our PC target must be measured separately. About half of Steam users play at [1080p](https://videocardz.com/newz/nvidia-rtx-5070-overtakes-rtx-3060-as-steams-most-popular-gpu). Hitching was a named flaw in the [PC version of Expedition 33](https://www.resetera.com/threads/digital-foundry-clair-obscur-expedition-33-pc-tech-review-a-patch-or-two-away-from-perfection.1184310/) [Press, via forum].
 
+## What the gameplay videos showed
+
+**We measured how much seven games talk, using captions from full walkthroughs on YouTube.** These are our own measurements from automatic captions: no picture was seen, so they say nothing about camera, movement or combat. Details and limits are in the research notes (`video_transcript_analysis.md`).
+
+| Game | Speech minutes per hour of walkthrough | Quiet stretches of a minute or more, per hour |
+|---|---|---|
+| Red Dead Redemption 2 | 33 | 0.5 |
+| Uncharted 4 | 25 | 0.1 |
+| Uncharted: The Lost Legacy | 22 | 0.2 |
+| Alan Wake 2 | 20 | 1.2 |
+| Ghost of Tsushima | 20 | 1.5 |
+| The Last of Us Part I | 16 | 3.4 |
+| The Last of Us Part II | 15 | 5.4 |
+
+**Three findings matter for us** [Ours]:
+
+- **These games almost never stop talking.** Speech is spread evenly from start to finish, and only The Last of Us games often go a minute without a word.
+- **Our script cap is too low.** Even allowing for the expert's fast play, a 4-hour game at these rates holds about 55–90 minutes of speech, against the blueprint's 25. A range of about 45–75 minutes is a better starting point to test.
+- **Lost Legacy's open driving chapter is a model for the horse.** It is about as talkative as the linear chapters. The talk mixes navigation tied to the goal, teasing about small things such as who drives, and personal questions that one partner dodges and the other keeps pressing.
+
+**Four of the videos had no captions**: Elden Ring and the three Resident Evil games. They, and everything visual, still need frame-by-frame study on your laptop.
+
 ## Where the evidence conflicts or runs out
 
 **Some disagreements are settled above; these still need a test or a source.**
 
 | Topic | The conflict | How we treat it |
 |---|---|---|
-| **Amount of voiced dialogue** | The blueprint caps the script at 250–350 lines (about 25 minutes of speech). The story notes estimate 1,500–3,000 lines | **Unresolved.** The cap looks too thin for constant rivalry on horseback. Trial about 125 lines in a 20-minute slice, then price it |
+| **Amount of voiced dialogue** | The blueprint caps the script at 250–350 lines (about 25 minutes of speech). The story notes estimate 1,500–3,000 lines | **Narrowed by our own measurement** (see "What the gameplay videos showed"): every benchmark measured talks at least twice as much as the cap. Plan to test about 45–75 minutes of speech, then price it in the slice |
 | **Enemy health in co-op** | The blueprint adds 50%. The combat notes say add attackers and slow the stagger bar instead | Test the combat notes' version first, since it fits the "no sponge" rule |
 | **Who judges a parry online** | One note says the defender's own machine; another says the host with some tolerance | Combine them: the defender sees an instant result, the host checks it. Test with 100–150 ms of delay |
 | **Sekiro's parry window** | Community sources say [30 frames](https://sekiroshadowsdietwice.wiki.fextralife.com/Deflection) or [12 frames](https://www.itechguides.com/parry-dodge-counter-a-practical-training-guide-for-action-games) | Unresolved. Do not quote either |
