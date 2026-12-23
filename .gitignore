@@ -34,3 +34,6 @@ project.local.yaml
 *.key
 
 __pycache__/
+
+# Epic placeholder character, copied by Tools/Unreal/install_placeholder_content.ps1
+/Content/Characters/Mannequins/

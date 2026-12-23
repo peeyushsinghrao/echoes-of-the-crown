@@ -6,6 +6,7 @@ Every asset that enters the project gets a row **before** it is imported, includ
 
 | ID | Name | Type | File | Department | Creator or source | Tools | AI involvement | Human contribution | Licence and link | Commercial use | Approval | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P06-0001 | UE5 mannequin with animations | Skeletal mesh, animation | `Content/Characters/Mannequins` (not in Git) | P06 | Epic Games, UE 5.4 templates | Unreal | None | None | Unreal Engine EULA | Only in Unreal products | Placeholder | In use, remove before release |
 
 ## Rules
 

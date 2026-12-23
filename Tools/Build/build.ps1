@@ -5,6 +5,7 @@ Compile, test, package and smoke-test Echoes of the Crown.
 .EXAMPLE
 powershell -File Tools\Build\build.ps1 -Step Compile
 powershell -File Tools\Build\build.ps1 -Step Package -Config Shipping
+powershell -File Tools\Build\build.ps1 -Step Test -Show      (watch the tests play in a window, pictures in Saved\BuildReports\Pictures)
 
 Each step stops with exit code 1 and a reason if it fails. Logs and reports go to Saved\BuildReports.
 Close the Unreal Editor before compiling.
@@ -13,6 +14,7 @@ param(
     [Parameter(Mandatory)][ValidateSet('Compile', 'Test', 'Package', 'Smoke')][string]$Step,
     [ValidateSet('Development', 'Shipping')][string]$Config = 'Development',
     [string]$TestFilter = 'Echoes',
+    [switch]$Show,
     [string]$EngineRoot = $(if ($env:ECHOES_UE_ROOT) { $env:ECHOES_UE_ROOT } else { 'D:\UE_5.4' })
 )
 $ErrorActionPreference = 'Stop'
@@ -46,14 +48,18 @@ function Invoke-Test {
     $index = Join-Path $out 'index.json'
     # An old report must never be read as the result of this run.
     if (Test-Path $index) { Remove-Item $index -Force -Confirm:$false }
-    $arguments = "`"$Project`" -ExecCmds=`"Automation RunTests $TestFilter;Quit`" -unattended -nullrhi -nosplash -nopause " +
+    $arguments = "`"$Project`" -ExecCmds=`"Automation RunTests $TestFilter;Quit`" -unattended -nopause $(if (-not $Show) { '-nullrhi -nosplash' }) " +
         "-ReportExportPath=`"$out`" -abslog=`"$(Join-Path $Reports 'tests.log')`""
-    $p = Start-Process (Join-Path $Engine 'Binaries\Win64\UnrealEditor-Cmd.exe') $arguments -PassThru -Wait -WindowStyle Hidden
+    if ($Show) { $p = Start-Process (Join-Path $Engine 'Binaries\Win64\UnrealEditor.exe') $arguments -PassThru -Wait -WindowStyle Maximized }
+    else { $p = Start-Process (Join-Path $Engine 'Binaries\Win64\UnrealEditor-Cmd.exe') $arguments -PassThru -Wait -WindowStyle Hidden }
     if (-not (Test-Path $index)) { Stop-Build "No test report was written (exit $($p.ExitCode)). See $Reports\tests.log" }
     $r = Get-Content $index -Raw -Encoding UTF8 | ConvertFrom-Json
     $ran = $r.succeeded + $r.succeededWithWarnings + $r.failed
     Write-Host "TESTS run=$ran failed=$($r.failed) not_run=$($r.notRun)"
-    $r.tests | ForEach-Object { Write-Host "  $($_.state) $($_.fullTestPath)" }
+    $r.tests | ForEach-Object {
+        Write-Host "  $($_.state) $($_.fullTestPath)"
+        $_.entries | Where-Object { $_.event.type -ne 'Info' } | ForEach-Object { Write-Host "    $($_.event.type): $($_.event.message)" }
+    }
     if ($ran -eq 0) { Stop-Build 'No tests ran' }
     if ($r.failed -gt 0 -or $r.notRun -gt 0) { Stop-Build 'Tests failed or did not run' }
     Write-Host 'PASSED: tests'
@@ -73,6 +79,8 @@ function Invoke-Smoke {
     if (-not (Test-Path $exe)) { Stop-Build "Package $Config first" }
     $log = Join-Path $Reports "smoke_$Config.log"
     if (Test-Path $log) { Remove-Item $log -Force -Confirm:$false }
+    # The start map comes from the project settings, so this check cannot go stale.
+    $map = (Select-String (Join-Path $Root 'Config\DefaultEngine.ini') -Pattern '^GameDefaultMap=([^.]+)').Matches[0].Groups[1].Value
     $started = Get-Date
     $p = Start-Process $exe "-unattended -windowed -ResX=1280 -ResY=720 -abslog=`"$log`"" -PassThru
     try {
@@ -81,7 +89,7 @@ function Invoke-Smoke {
         while (((Get-Date) - $started).TotalSeconds -lt 60 -and -not $p.HasExited -and -not $ready) {
             Start-Sleep 2
             $ready = if ($Config -eq 'Shipping') { ((Get-Date) - $started).TotalSeconds -gt 25 }
-                     else { (Test-Path $log) -and (Select-String $log -Pattern 'Bringing World /Game/Echoes/Levels/L_Boot' -Quiet) }
+                     else { (Test-Path $log) -and (Select-String $log -Pattern "Bringing World $map" -SimpleMatch -Quiet) }
         }
         if ($p.HasExited) { Stop-Build "The game closed by itself (exit $($p.ExitCode))" }
         if (-not $ready) { Stop-Build 'The start map did not load within 60 seconds' }

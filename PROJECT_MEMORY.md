@@ -7,7 +7,7 @@ Evolving knowledge for the next session. Rules are in `CLAUDE.md`, decisions in 
 - **Stage A, Stage 0 has started.** The empty C++ project compiles, passes its test, packages and runs. No gameplay or production asset exists.
 - Work is on the local branch `claude/studio-initialization`. It has not been pushed: this PC has no GitHub login, and F-02 (private repository) should come first.
 - S0-05, the Blender export checker, is done.
-- **Next action:** S0-09 (playable character).
+- **Next action:** Founder plays S0-09 (`Play.bat`), then S0-10 (two-player).
 
 ## Development PC
 
@@ -64,12 +64,15 @@ C: and D: are on the same physical drive, so copying between them is not a backu
 | Scope is large for one person. The blueprint estimates 2,940 to 6,950 hours. | Critical | Stage gates, and real measurements from Stage 0 |
 | Public repository | High | F-02 |
 | Identity and consent for the protagonists | High | F-03, before Stage B |
+| Graphics driver crash with Lumen and virtual shadows | High | Worked around with `r.Lumen.AsyncCompute=0`. Watch for a return |
 | No backup, one physical drive | High | S0-03, S0-19 |
 | Two-rider horse over the network | High | S0-14 |
 | Co-op added late | High | Networking comes before combat in Stage 0 |
 | UE 5.4 lacks features the research relies on | Medium | `docs/AAA_RESEARCH.md` lists them |
 
 ## Session log
+
+**2026-12-23, S0-09.** First playable character, test level, visible test mode and `Play.bat`. Found and worked around a graphics driver crash.
 
 **2026-12-23, S0-06.** Built and tested the import tool. Found and fixed the unit fault in the blueprint's export settings.
 

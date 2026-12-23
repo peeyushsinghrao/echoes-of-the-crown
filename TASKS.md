@@ -30,7 +30,7 @@ This file is the task board and the Stage 0 plan. Pass criteria are in `docs/QA_
 | S0-06 | Blender to Unreal transfer | P21.03 | S0-04, S0-05 | P0 | DONE |
 | S0-07 | Early performance check on this PC | P23.01 | S0-04 | P0 | IN PROGRESS |
 | S0-08 | Unreal editor automation trial | P02.02 | S0-04 | P2 | BACKLOG |
-| S0-09 | Playable character, animation, movement, camera | P12.02, P12.03 | S0-04 | P0 | BACKLOG |
+| S0-09 | Playable character, animation, movement, camera | P12.02, P12.03 | S0-04 | P0 | REVIEW, Founder to play it |
 | S0-10 | Two-player session | P16.01 | S0-09 | P0 | BACKLOG |
 | S0-11 | One combat ability | P13.01 | S0-10 | P0 | BACKLOG |
 | S0-12 | One enemy | P14.02 | S0-11 | P0 | BACKLOG |
@@ -148,6 +148,7 @@ Do not use `/unreal-engine-skills-for-claude-code:unreal-mcp` or the `/unreal-mc
 
 - **Work:** One placeholder hero with idle, walk, run, turn, follow camera and gamepad plus keyboard input.
 - **Owner:** gameplay-programmer agent.
+- **Evidence:** `docs/reports/2026-12-23_S0-09_PLAYABLE_CHARACTER.md`. Automated checks pass.
 - **Acceptance:** Playable in a packaged build. The camera does not pass through walls in the test room.
 
 | Order | Activate | Where and why | Expected output |
