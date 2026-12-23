@@ -36,6 +36,10 @@ C: and D: are on the same physical drive, so copying between them is not a backu
 - Call Blender by its full path, in quotes, with `--background --factory-startup --python-exit-code 1`.
 - Export FBX in centimetres. In metres, Unreal shows models 100 times too small or puts a scale of 100 on the top bone. `export_batch.py` handles this. Do not use the blueprint's settings by hand.
 - Stairs: the body walks on a hidden ramp along the step edges and ignores the visible steps. Feet are placed by the animation. Build them with `stairs()` in `create_test_gym.py`.
+- Hunt glitches with `build.ps1 -Step Record`, not by eye. The game plays a fixed route and logs every frame. Add a part to the route in `EchoesAutoplaySubsystem.cpp` for each new movement feature.
+- Movement speeds must match the animations, or the feet slide. The placeholder walks at 240.0 and runs at 531.8 cm/s.
+- Call `Halt()` on the hero with every teleport. Normalise yaw differences with `FRotator::NormalizeAxis`: `FindDeltaAngleDegrees` is wrong beyond one full turn.
+- After `install_placeholder_content.ps1`, run `fix_foot_rig.py`. Epic's foot rig sinks the hips on stairs.
 - On-screen test runs (`-Show`) can lose held keys to something outside the test. The hidden runs are the measurement.
 - Without its window, Unreal does not load every editor module. `StaticMeshEditorSubsystem` is missing, so read mesh properties directly.
 - The studio skills need `.claude/docs`, `.claude/scripts` and `project.yaml` in the repository, plus `yaml-helper.sh` in the user-level `.claude/hooks` folder.
@@ -73,6 +77,8 @@ C: and D: are on the same physical drive, so copying between them is not a backu
 | UE 5.4 lacks features the research relies on | Medium | `docs/AAA_RESEARCH.md` lists them |
 
 ## Session log
+
+**2026-12-24, glitch hunt.** Built a frame recorder, then found and fixed camera jumps in doorways, abrupt stops, a pose flash when turning back, sinking hips on stairs and foot sliding. See `docs/reports/2026-12-24_S0-09_GLITCH_HUNT.md`. Next: the Founder tries it, then S0-10.
 
 **2026-12-24, Founder feedback.** Walk by default, Shift to run, smoother acceleration. New stairs with a hidden ramp. Camera and mouse were approved.
 

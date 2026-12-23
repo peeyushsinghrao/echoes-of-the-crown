@@ -148,7 +148,7 @@ Do not use `/unreal-engine-skills-for-claude-code:unreal-mcp` or the `/unreal-mc
 
 - **Work:** One placeholder hero with idle, walk, run, turn, follow camera and gamepad plus keyboard input.
 - **Owner:** gameplay-programmer agent.
-- **Evidence:** `docs/reports/2026-12-23_S0-09_PLAYABLE_CHARACTER.md`. Automated checks pass.
+- **Evidence:** `docs/reports/2026-12-23_S0-09_PLAYABLE_CHARACTER.md` and `docs/reports/2026-12-24_S0-09_GLITCH_HUNT.md`. Automated checks pass.
 - **Acceptance:** Playable in a packaged build. The camera does not pass through walls in the test room.
 
 | Order | Activate | Where and why | Expected output |

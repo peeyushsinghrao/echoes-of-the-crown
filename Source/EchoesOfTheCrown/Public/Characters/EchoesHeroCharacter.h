@@ -22,6 +22,10 @@ public:
 	AEchoesHeroCharacter();
 
 	virtual void PawnClientRestart() override;
+	virtual void Tick(float DeltaSeconds) override;
+
+	/** Stands still at once, without slowing down first. Call it with every teleport, or the hero finishes his old steps in the new place. */
+	void Halt();
 
 	USpringArmComponent* GetCameraBoom() const { return CameraBoom; }
 	UCameraComponent* GetFollowCamera() const { return FollowCamera; }
@@ -53,11 +57,12 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Camera")
 	FVector2D PitchLimits = FVector2D(-65.0, 45.0);
 
+	/** Both speeds match the steps in the animations (531.8 and 240.0 cm/s), so the feet do not slide. */
 	UPROPERTY(EditDefaultsOnly, Category = "Movement", meta = (ClampMin = "1", Units = "CentimetersPerSecond"))
-	float RunSpeed = 500.f;
+	float RunSpeed = 530.f;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Movement", meta = (ClampMin = "1", Units = "CentimetersPerSecond"))
-	float WalkSpeed = 230.f;
+	float WalkSpeed = 240.f;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputMappingContext> DefaultMappingContext;
@@ -85,6 +90,14 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Movement", meta = (ClampMin = "0.1"))
 	float RunBlendRate = 6.f;
 
+	/** Seconds to come to rest from a full run. Walking stops sooner. */
+	UPROPERTY(EditDefaultsOnly, Category = "Movement", meta = (ClampMin = "0.05"))
+	float RunStopTime = 0.35f;
+
+	/** Fastest change of walking direction, in degrees per second. Turning back is a tight arc, not a sudden flip. */
+	UPROPERTY(EditDefaultsOnly, Category = "Movement", meta = (ClampMin = "1"))
+	float TurnRate = 720.f;
+
 	/** Degrees per unit of mouse movement. */
 	UPROPERTY(EditDefaultsOnly, Category = "Input", meta = (ClampMin = "0"))
 	float MouseLookScale = 2.5f;
@@ -97,4 +110,9 @@ private:
 	bool bRunLatched = false;
 	/** 0 is walking, 1 is running. Eased, so the hero speeds up and slows down instead of jumping between speeds. */
 	float RunBlend = 0.f;
+	/** The stick or keys this frame: x is right, y is forward, length up to 1. */
+	FVector2D MoveInput = FVector2D::ZeroVector;
+	/** Share of the run speed, and world direction, that the hero is really moving with. Both follow the input smoothly. */
+	float Pace = 0.f;
+	double HeadingYaw = 0.0;
 };

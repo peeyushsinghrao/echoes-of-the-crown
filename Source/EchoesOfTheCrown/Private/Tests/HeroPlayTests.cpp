@@ -134,7 +134,7 @@ namespace
 
 		void Place(const FVector& Location)
 		{
-			Hero->GetCharacterMovement()->StopMovementImmediately();
+			Hero->Halt();
 			Hero->SetActorLocation(Location, false, nullptr, ETeleportType::TeleportPhysics);
 			Player->SetControlRotation(FRotator::ZeroRotator);
 		}
@@ -167,6 +167,7 @@ namespace
 			const double View = Hero->GetFollowCamera()->GetComponentLocation().Z;
 			if (Place.X > 2200.0 && Place.X < 2440.0)
 			{
+				HipLow = FMath::Min(HipLow, Hero->GetMesh()->GetSocketLocation(TEXT("pelvis")).Z - Hero->GetMesh()->GetComponentLocation().Z);
 				const double Offset = Place.Z - 0.6 * (Place.X - 2170.0);
 				OffsetLow = FMath::Min(OffsetLow, Offset);
 				OffsetHigh = FMath::Max(OffsetHigh, Offset);
@@ -188,6 +189,7 @@ namespace
 			bTracking = false;
 			ViewJump = 0.0;
 			OffsetLow = MAX_dbl;
+			HipLow = MAX_dbl;
 			OffsetHigh = -MAX_dbl;
 			Hold(EKeys::LeftShift);
 			Hold(EKeys::W);
@@ -315,10 +317,41 @@ namespace
 					Hero->GetWorld()->LineTraceSingleByChannel(Hit, Hero->GetCameraBoom()->GetComponentLocation(), Camera, ECC_Camera, Query));
 				Test->TestTrue(TEXT("camera moved closer"), CameraDistance() < 150.0);
 			});
-			Add(1.0, [this] { Place(FVector(0.0, 0.0, 98.0)); }, [this]
+			// It glides out on purpose, so it gets time to arrive.
+			Add(2.0, [this] { Place(FVector(0.0, 0.0, 98.0)); }, [this]
 			{
 				Near(TEXT("camera distance after leaving the wall"), CameraDistance(), Hero->GetCameraBoom()->TargetArmLength, 2.0);
 			});
+
+			// Glitches found with the frame recorder on 2026-12-24, before: 131 to 138 cm, 0.08 s and an extra spin.
+			Add(3.4, [this] { Place(FVector(1000.0, -60.0, 98.0)); bTracking = false; ArmJump = 0.0; Hold(EKeys::W); }, [this]
+			{
+				Test->TestTrue(FString::Printf(TEXT("walked through the doorway (x = %.0f)"), Hero->GetActorLocation().X), Hero->GetActorLocation().X > 1750.0);
+				Test->TestTrue(FString::Printf(TEXT("camera glides through the doorway (largest jump %.1f cm)"), ArmJump), ArmJump < 25.0);
+				Test->AddInfo(FString::Printf(TEXT("MEASURED doorway: largest camera jump in one frame %.1f cm"), ArmJump));
+			}, [this]
+			{
+				const double Arm = CameraDistance();
+				if (bTracking) { ArmJump = FMath::Max(ArmJump, FMath::Abs(Arm - LastArm)); }
+				bTracking = true;
+				LastArm = Arm;
+			});
+			Add(1.2, [this] { Place(FVector(-500.0, 0.0, 98.0)); Hold(EKeys::LeftShift); Hold(EKeys::W); }, [] {});
+			Add(0.1, [] {}, [this]
+			{
+				Test->TestTrue(FString::Printf(TEXT("still slowing down 0.1 s after a run (%.0f cm/s)"), Speed()), Speed() > 100.0);
+			});
+			Add(0.3, [this]
+			{
+				Place(FVector(-500.0, 0.0, 98.0));
+				Hero->SetActorRotation(FRotator::ZeroRotator);
+				Player->SetControlRotation(FRotator(0.0, 1080.0, 0.0));
+				Hold(EKeys::W);
+				WidestTurn = 0.0;
+			}, [this]
+			{
+				Test->TestTrue(FString::Printf(TEXT("sets off straight after the camera made full turns (turned %.0f degrees)"), WidestTurn), WidestTurn < 5.0);
+			}, [this] { WidestTurn = FMath::Max(WidestTurn, FMath::Abs(FRotator::NormalizeAxis(Hero->GetActorRotation().Yaw))); });
 
 			// Stairs: 10 steps of 18 cm from x = 2200, landing at 180 cm from x = 2470.
 			Add(1.6, [this] { StartClimb(); }, [this]
@@ -327,6 +360,8 @@ namespace
 					Hero->GetActorLocation().X > 2470.0 && FMath::Abs(Hero->GetActorLocation().Z - (180.0 + Hero->GetSimpleCollisionHalfHeight())) < 5.0);
 				Test->TestTrue(FString::Printf(TEXT("body rises smoothly (swing %.1f cm)"), Spread()), Spread() < SmoothClimb);
 				Test->TestTrue(FString::Printf(TEXT("camera rises smoothly (largest jump %.1f cm)"), ViewJump), ViewJump < SmoothClimb);
+				Test->TestTrue(FString::Printf(TEXT("hips stay up on the stairs (lowest %.0f cm)"), HipLow), HipLow > 60.0);
+				Test->AddInfo(FString::Printf(TEXT("MEASURED lowest hips on the stairs: %.0f cm"), HipLow));
 				Test->AddInfo(FString::Printf(TEXT("MEASURED climb with ramp: body swing %.1f cm, largest camera jump %.1f cm"), Spread(), ViewJump));
 			}, [this] { TrackClimb(); });
 			Add(1.5, [this] { Place(FVector(2320.0, 1000.0, 230.0)); }, [this]
@@ -367,6 +402,10 @@ namespace
 		double OffsetHigh = 0.0;
 		double LastView = 0.0;
 		double ViewJump = 0.0;
+		double LastArm = 0.0;
+		double ArmJump = 0.0;
+		double WidestTurn = 0.0;
+		double HipLow = 0.0;
 		bool bTracking = false;
 		int32 Index = 0;
 		bool bStarted = false;

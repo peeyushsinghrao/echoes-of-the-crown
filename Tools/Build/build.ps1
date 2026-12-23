@@ -6,12 +6,13 @@ Compile, test, package and smoke-test Echoes of the Crown.
 powershell -File Tools\Build\build.ps1 -Step Compile
 powershell -File Tools\Build\build.ps1 -Step Package -Config Shipping
 powershell -File Tools\Build\build.ps1 -Step Test -Show      (watch the tests play in a window, pictures in Saved\BuildReports\Pictures)
+powershell -File Tools\Build\build.ps1 -Step Record          (the packaged game plays a fixed route by itself, then a glitch report is printed. Add -Show to watch it)
 
 Each step stops with exit code 1 and a reason if it fails. Logs and reports go to Saved\BuildReports.
 Close the Unreal Editor before compiling.
 #>
 param(
-    [Parameter(Mandatory)][ValidateSet('Compile', 'Test', 'Package', 'Smoke')][string]$Step,
+    [Parameter(Mandatory)][ValidateSet('Compile', 'Test', 'Package', 'Smoke', 'Record')][string]$Step,
     [ValidateSet('Development', 'Shipping')][string]$Config = 'Development',
     [string]$TestFilter = 'Echoes',
     [switch]$Show,
@@ -104,6 +105,27 @@ function Invoke-Smoke {
         Get-Process -Name "$Name*" -ErrorAction SilentlyContinue |
             Where-Object { $_.Path -like "$Package\*" -and $_.StartTime -ge $started } | Stop-Process -Force -Confirm:$false
     }
+}
+
+function Invoke-Record {
+    if ($Config -eq 'Shipping') { Stop-Build 'The recorder is not part of Shipping builds' }
+    $exe = "$Package\Windows\$Name.exe"
+    if (-not (Test-Path $exe)) { Stop-Build "Package $Config first" }
+    $out = Join-Path $Reports 'Autoplay'
+    $csv = Join-Path $out 'frames.csv'
+    if (Test-Path $csv) { Remove-Item $csv -Force -Confirm:$false }
+    # Same size and quality as Play.bat. Without -Show there is no window, so nobody can close it or move the mouse in it.
+    $played = (Select-String (Join-Path $Root 'Play.bat') -Pattern '^start "" "%GAME%" (.+)$').Matches[0].Groups[1].Value
+    $started = Get-Date
+    $p = Start-Process $exe "$played $(if (-not $Show) { '-RenderOffscreen' }) -unattended -EchoesAutoplay -EchoesAutoplayOut=`"$out`" -abslog=`"$(Join-Path $Reports 'record.log')`"" -PassThru
+    if (-not $p.WaitForExit(300000)) {
+        Get-Process -Name "$Name*" -ErrorAction SilentlyContinue |
+            Where-Object { $_.Path -like "$Package\*" -and $_.StartTime -ge $started } | Stop-Process -Force -Confirm:$false
+        Stop-Build 'The recording did not finish within 5 minutes'
+    }
+    if (-not (Test-Path $csv)) { Stop-Build "No recording was written. See $Reports\record.log" }
+    & python (Join-Path $Root 'Tools\Analysis\analyse_autoplay.py') $csv
+    if ($LASTEXITCODE -ne 0) { Stop-Build 'The analysis failed' }
 }
 
 Assert-Engine

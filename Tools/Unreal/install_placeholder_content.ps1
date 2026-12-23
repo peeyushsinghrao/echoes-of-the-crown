@@ -15,3 +15,4 @@ Copy-Item $from $to -Recurse
 $count = @(Get-ChildItem $to -Recurse -File).Count
 if ($count -ne @(Get-ChildItem $from -Recurse -File).Count) { Write-Host 'FAILED: some files were not copied'; exit 1 }
 Write-Host "Installed $count files to $to"
+Write-Host 'Now compile, then run: powershell -File Tools\Unreal\run_script.ps1 fix_foot_rig.py'
