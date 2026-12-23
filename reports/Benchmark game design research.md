@@ -23,7 +23,7 @@
 | [Hellblade: An Independent AAA Experiment](https://www.youtube.com/watch?v=lL9X1Z0OAbs) | Full automatic captions read. The talk was given mid-development, so its figures are plans, not results |
 | The Last of Us Part II: about $220 million, peak of 200 full-time staff | Matches [Wikipedia](https://en.wikipedia.org/wiki/The_Last_of_Us_Part_II), which cites Sony documents |
 | GDC talks on God of War combat, God of War level design and Red Dead Redemption 2 horses | GDC Vault pages opened; the talks and speakers are real. The talks themselves have not been watched |
-| Four other YouTube talks | Not available: YouTube asked for a sign-in |
+| Five other YouTube talks | Not available: YouTube asked for a sign-in |
 | Other Wikipedia checks | Not completed: the site limited our requests |
 
 **The Hellblade talk strengthens the main warning.** The plan was [15 people for two years](https://www.youtube.com/watch?v=lL9X1Z0OAbs) [Dev], about 30 person-years. The reported result was about 20 people for three years, about 60. So an experienced studio that deliberately cut its scope still needed roughly twice its plan [Ours]. Other lessons from the talk [Dev]:
