@@ -707,7 +707,7 @@ permissions and externally exposed services.
 # `### Unreal Engine` 
 
 ```
-UE 5.6 is the project engine (Founder decision D-001, 23 December 2026).
+UE 5.4.4 is the project engine (Founder decision D-006, 23 December 2026).
 ```
 
 ```

@@ -394,7 +394,7 @@ architecture |
 
 ```
 | Asset pipeline | Blender to Unreal |
-| Engine | UE 5.6 (Founder decision D-001) |
+| Engine | UE 5.4.4 (Founder decision D-006) |
 | Blender | 5.2.5 LTS (Founder decision D-001) |
 ```
 

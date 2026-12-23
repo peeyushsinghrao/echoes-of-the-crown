@@ -7,7 +7,7 @@
 
 | Item | Cost | Status |
 |---|---|---|
-| Unreal Engine 5.6, Blender 5.2.5, Visual Studio 2022 Community | Free to install | Check licence terms before commercial release |
+| Unreal Engine 5.4.4, Blender 5.2.5, Visual Studio 2022 Community | Free to install | Check licence terms before commercial release |
 | Claude subscription | Paid by the Founder, amount not recorded | Founder to confirm if it should be tracked |
 
 ## Stage 0
@@ -32,6 +32,6 @@ Recalculate after Stage 0 from measured effort.
 | More RAM | S0-07 shows memory is the limit | Founder |
 | Horse model and animations | Stage C, if a free placeholder is not enough | Founder |
 | Voice actors, composer | Stage E | Founder |
-| Legal advice on likeness and rights | F-03 involves a real person | Founder |
+| Legal advice on likeness and rights | Before any likeness or voice is used (F-03) | Founder |
 
 Tools already connected that can charge money, and must not be used without approval: Meshy, Tripo, ForgeGUI, Splice, Blender cloud rendering, and the paid tier of the hosted Flopperam service.

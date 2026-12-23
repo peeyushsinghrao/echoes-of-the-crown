@@ -942,7 +942,7 @@ Expected production areas:
 ```
 
 ```
-UE 5.6 is the project engine (Founder decision D-001), subject to Stage 0 validation.
+UE 5.4.4 is the project engine (Founder decision D-006), subject to Stage 0 validation.
 ```
 
 ```

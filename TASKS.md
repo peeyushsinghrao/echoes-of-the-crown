@@ -22,8 +22,8 @@ This file is the task board and the Stage 0 plan. Pass criteria are in `docs/QA_
 
 | ID | Task | Phase | Depends on | Priority | Status |
 |---|---|---|---|---|---|
-| S0-01 | Install the C++ toolchain | P24.01 | F-09 | P0 | BLOCKED |
-| S0-02 | Confirm and pin the engine | P24.01 | F-01 | P0 | BLOCKED |
+| S0-01 | Install the C++ toolchain | P24.01 | None | P0 | IN PROGRESS |
+| S0-02 | Confirm and pin the engine | P24.01 | None | P0 | IN PROGRESS |
 | S0-03 | Source control and backup setup | P24.02 | GitHub login, F-02 | P0 | BLOCKED |
 | S0-04 | C++ project that compiles and packages | P12.01, P24.03 | S0-01, S0-02 | P0 | BACKLOG |
 | S0-05 | Blender export and validation tool | P21.02 | None | P1 | DONE |
@@ -59,13 +59,13 @@ The eight-week plan in `MASTER_PROJECT_PLAN.md` stays a planning model. Effort i
 
 ### S0-02: Confirm and pin the engine
 
-- **Work:** Founder confirms the version (F-01). UE 5.6 must not be installed (D-005). Correct the documents and pin the version.
-- **Owner:** Founder decides. Claude applies it.
-- **Acceptance:** The confirmed version matches `Engine/Build/Build.version` and every document.
+- **Work:** UE 5.4.4 confirmed by the Founder (D-006). Documents corrected. Pin the version for the studio skills.
+- **Owner:** Claude.
+- **Acceptance:** `Engine/Build/Build.version` and every document say 5.4.4, and `project.yaml` names the engine.
 
 | Order | Activate | Where and why | Expected output |
 |---|---|---|---|
-| 1 | `/setup-engine unreal 5.4` | Repository root, once F-01 confirms 5.4.4. Pins the version for the studio skills. | Engine entries in `project.yaml` and an engine reference folder |
+| 1 | `/setup-engine unreal 5.4` | Repository root. Pins the version for the studio skills. | Engine entries in `project.yaml` and an engine reference folder |
 | 2 | `/project-stage-detect` | Confirms that the skills see the project correctly | Stage and gap report |
 
 The skills' own Unreal reference is written for 5.8. Check every API against the installed engine's headers.
@@ -128,18 +128,17 @@ The skills' own Unreal reference is written for 5.8. Check every API against the
 | 1 | `/perf-profile` | Packaged test level | Profile report |
 | 2 | `/gamedev:performance-optimization` | Finds the limiting factor | Ranked causes |
 
-### S0-08: Unreal editor automation trial
+### S0-08: Unreal editor automation
 
-- **Work:** Test the local open-source Flopperam plugin (UE 5.5 to 5.7) in a throwaway project. Check that it listens on this PC only.
-- **Owner:** Claude.
-- **Acceptance:** Actor listing and one spawn work, or the tool is rejected with a reason. The scripted route works without it.
+- **Work:** Drive the editor with its built-in Python plugin and command-line tools: create a level, place actors, import an asset, save. None of the installed Unreal MCP tools support UE 5.4.
+- **Owner:** tools-programmer agent, Claude.
+- **Acceptance:** A script runs without the editor window, makes the changes and reports success or failure correctly.
 
 | Order | Activate | Where and why | Expected output |
 |---|---|---|---|
-| 1 | `/security-audit` | Plugin source, before it is enabled | Findings |
-| 2 | `/unreal-mcp-unreal-mcp-overview` | Tool guide. It describes the hosted version, so some listed tools will be missing locally. | Trial notes |
+| - | Agent: tools-programmer | No installed skill fits UE 5.4 | Scripts in `Tools/Unreal/` |
 
-`/unreal-engine-skills-for-claude-code:unreal-mcp` needs Epic's plugin from UE 5.8 or later. Do not use it on this project.
+Do not use `/unreal-engine-skills-for-claude-code:unreal-mcp` or the `/unreal-mcp-` skills on this project.
 
 ### S0-09: Playable character, animation, movement, camera
 
@@ -174,7 +173,7 @@ The skills' own Unreal reference is written for 5.8. Check every API against the
 | Order | Activate | Where and why | Expected output |
 |---|---|---|---|
 | 1 | `/quick-design one placeholder melee attack` | Small spec only. Combat design belongs to Stage B. | Short spec |
-| 2 | Agent: ue-gas-specialist | No installed GAS skill for UE 5.6 | Ability, attribute set, effect |
+| 2 | Agent: ue-gas-specialist | No installed GAS skill | Ability, attribute set, effect |
 | 3 | `/gamedev:game-feel` | Hit pause, shake, reaction | Tuned feedback |
 | 4 | `/code-review` | Review before merge | Findings |
 
@@ -225,7 +224,7 @@ The skills' own Unreal reference is written for 5.8. Check every API against the
 | Order | Activate | Where and why | Expected output |
 |---|---|---|---|
 | 1 | `/gamedev:level-design` | Sizes and route. Its checks target Godot, so use the principles only. | Layout notes |
-| 2 | `/unreal-mcp-scene-building` | Only if S0-08 passed. Otherwise script the layout in editor Python. | Test map |
+| 2 | Agent: technical-artist | Builds the layout with the scripts from S0-08 | Test map |
 
 ### S0-16: Cinematic in and out of gameplay
 
@@ -236,7 +235,7 @@ The skills' own Unreal reference is written for 5.8. Check every API against the
 | Order | Activate | Where and why | Expected output |
 |---|---|---|---|
 | 1 | `/gamedev:camera-systems` | Blend rules | Blend settings |
-| 2 | Agent: unreal-specialist | No installed Sequencer skill for UE 5.6 | Level Sequence |
+| 2 | Agent: unreal-specialist | No installed Sequencer skill | Level Sequence |
 
 ### S0-17: Packaged Stage 0 build
 

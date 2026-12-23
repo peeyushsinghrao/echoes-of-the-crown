@@ -455,7 +455,7 @@ world-design approval |
 ```
 | World size | Approximately 1.2–1.8 km² was proposed | Greybox and gameplay-
 density testing |
-| Engine version | Unreal Engine 5.6 (Founder decision D-001) | Stage 0 compatibility and
+| Engine version | Unreal Engine 5.4.4 (Founder decision D-006) | Stage 0 compatibility and
 stability testing |
 | Blender version | Blender 5.2.5 LTS (Founder decision D-001) | Add-on and pipeline
 compatibility testing |
@@ -1714,7 +1714,7 @@ Claude must justify technical choices against the project's requirements.
 ```
 
 ```
-The project uses Unreal Engine 5.6 and Blender 5.2.5 LTS (Founder decision D-001).
+The project uses Unreal Engine 5.4.4 and Blender 5.2.5 LTS (Founder decisions D-006 and D-001).
 The game blueprint's proposal of Unreal Engine 5.9 is superseded.
 ```
 

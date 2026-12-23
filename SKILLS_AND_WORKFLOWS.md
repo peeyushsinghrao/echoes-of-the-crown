@@ -21,7 +21,7 @@ Which skills are installed, how to activate them, which ones suit this game, and
 
 - Review this file and section 40 of `PRODUCTION_PHASES.md` at the start of each phase.
 - Name the skills used in the task's evidence when it closes.
-- The engine is UE 5.6. The gamedev Unreal skills cover UE 5 in general, and the studio engine reference is written for 5.8. Check API names against the installed headers.
+- The engine is UE 5.4.4. The gamedev Unreal skills cover UE 5 in general, and the studio engine reference is written for 5.8. Check API names against the installed headers.
 - A skill's output is a draft until it is verified.
 
 ## The repositories you provided
@@ -31,8 +31,8 @@ Which skills are installed, how to activate them, which ones suit this game, and
 | awesome-gamedev-agent-skills | 83 skills, Apache-2.0 | **Use.** 6 Unreal skills and the engine-neutral ones. The rest are for other engines. |
 | Claude-Code-Game-Studios (listed twice) | 78 skills and 49 agents, MIT | **Use.** Main production workflow. Missing support files were added on 2026-12-23. |
 | mcp-for-blender | Live Blender control, GPL-3.0 | **Use.** Connected to Blender 5.2.5. Paid generators and asset libraries are off. |
-| unreal-engine-mcp (Flopperam) | Unreal editor control, README says MIT, no licence file | **Trial in S0-08.** Supports UE 5.5 to 5.7. Its 4 skills describe the hosted service, which sends editor data to an outside server and has a paid tier. |
-| unreal-engine-skills plugin | Epic's 3 Unreal MCP skills | **Not usable on UE 5.6.** Needs Epic's MCP plugin from UE 5.8 or later. |
+| unreal-engine-mcp (Flopperam) | Unreal editor control, README says MIT, no licence file | **Not usable on UE 5.4.** Supports UE 5.5 to 5.7. Its 4 skills describe the hosted service, which sends editor data to an outside server and has a paid tier. |
+| unreal-engine-skills plugin | Epic's 3 Unreal MCP skills | **Not usable on UE 5.4.** Needs Epic's MCP plugin from UE 5.8 or later. |
 | UnrealClaude | Claude panel inside Unreal, MIT | **Not usable as is.** Built for UE 5.7 and must be compiled. |
 | ACE-Step 1.5 | Local AI music, MIT | **Later, temporary music only.** Needs its own Python 3.11 or 3.12 setup. Not tested on 6 GB VRAM. |
 | ACE-Step | Older version of the same | **Skip.** Replaced by 1.5. |
@@ -70,8 +70,9 @@ No new permanent agents are needed for Stage 0.
 | Gap | Used instead |
 |---|---|
 | Unreal networking | ue-replication-specialist agent |
-| Gameplay Ability System on UE 5.6 | ue-gas-specialist agent |
+| Gameplay Ability System | ue-gas-specialist agent |
 | StateTree | unreal-specialist agent |
+| Live control of the Unreal editor | Editor Python scripts and command-line tools (S0-08) |
 | Sequencer, Control Rig, animation blueprints | unreal-specialist and technical-artist agents |
 | Blender rigging, modelling and export | Blender MCP and scripts from S0-05 |
 | Horse and mount systems | Custom work in S0-14 |

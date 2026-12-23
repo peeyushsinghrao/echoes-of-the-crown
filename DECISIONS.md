@@ -6,57 +6,31 @@ Record of Founder decisions and open decision requests. The latest explicit Foun
 
 | ID | Date | Decision | Source | Consequence |
 |---|---|---|---|---|
-| D-001 | 2026-12-23 | The project uses **Unreal Engine 5.6** and **Blender 5.2.5 LTS**. Every other version written in the documents is wrong. | Founder, onboarding message | All seven foundation documents corrected. The research PDFs are unchanged and are superseded on this point. |
+| D-001 | 2026-12-23 | The project uses **Blender 5.2.5 LTS**. It also named Unreal Engine 5.6, which D-006 replaces. | Founder, onboarding message | All seven foundation documents corrected. The research PDFs are unchanged and are superseded on this point. |
 | D-002 | 2026-12-23 | Skills must be used throughout production, and phase and task documents must name the exact commands to activate. | Founder, onboarding message | `SKILLS_AND_WORKFLOWS.md`, `TASKS.md` and section 40 of `PRODUCTION_PHASES.md`. |
 | D-003 | 2026-12-23 | The current direction in the onboarding message is the product baseline: third-person action-adventure RPG, semi-open world, Kunal and Ishi both playable, AI companion, optional two-player online co-op, one shared horse, about 3-5 hours, PC first. | Founder, onboarding message | Matches PRD-F-001 to PRD-F-030. The story stays open. |
 | D-004 | 2026-12-23 | Claude may install verified free tools without asking each time. Paid, administrator-level, security-sensitive, externally exposed and irreversible actions still need approval. | Founder, onboarding message | Applied in the requests below. |
-| D-005 | 2026-12-23 | **Do not install Unreal Engine 5.6.** | Founder, chat | D-001 still names 5.6 as the engine, so the project engine must be confirmed. See F-01. |
+| D-005 | 2026-12-23 | **Do not install Unreal Engine 5.6.** | Founder, chat | Led to D-006. |
+| D-006 | 2026-12-23 | **Unreal Engine 5.4.4 is the project engine.** ("Keep 5.4 now") | Founder, chat | All documents corrected. The engine is reviewed at the Stage 0 gate, before hero character work. |
+| D-007 | 2026-12-23 | Claude may install Visual Studio 2022 with the C++ tools. | Founder, chat | Task S0-01. |
+| D-008 | 2026-12-23 | Claude may push to the GitHub repository. The Founder will make it private. | Founder, chat | Work goes to the `claude/studio-initialization` branch. |
+| D-009 | 2026-12-23 | Continue without the missing conversation files and visual references. | Founder, chat | The two research PDFs are the only original research used. |
 
 The seven foundation documents still carry the status "Draft, awaiting Founder approval".
 
 ## Open requests
 
-### F-01: Confirm the project engine
-
-| | |
-|---|---|
-| Current state | D-001 names UE 5.6. D-005 says not to install it. UE 5.4.4 is the only engine on the PC. |
-| Proposal | Make the installed UE 5.4.4 the project engine and correct the documents. |
-| Evidence | The install is complete for Win64 development and Shipping builds. The Gameplay Ability System, StateTree, Smart Objects, Enhanced Input, Motion Warping, Pose Search, Niagara, Control Rig, Common UI, the EOS online plugin and editor Python are all present. |
-| Benefit | No download. Every Stage 0 prototype can be attempted. |
-| Risks | No in-editor MetaHuman Creator, which arrived in 5.6. According to the research, its web version closed in November 2026, so new MetaHumans could not be made for this engine. The Flopperam editor plugin needs 5.5 or later. FlowGraph 2.1 is the last release for 5.4. Moving to a newer engine later costs more as content grows. |
-| Alternative | Install 5.6 later, before Stage C locks the engine. |
-| Recommendation | **Use 5.4.4 for Stage 0.** Review the engine at the Stage 0 gate, before hero character work. |
-
-### F-09: Install Visual Studio 2022
-
-| | |
-|---|---|
-| Current state | No C++ compiler. Needed for C++ in any Unreal version. |
-| Proposal | Visual Studio 2022 with the C++ game workload, MSVC 14.38 and Windows SDK 10.0.22621, which UE 5.4.4's own configuration file suggests. |
-| Risk and cost | Free. Needs administrator approval. |
-| Recommendation | **Approve.** |
-
 ### F-02: Make the GitHub repository private
 
-| | |
-|---|---|
-| Current state | The repository is public. Anyone can read the design documents and both research PDFs. |
-| Proposal | Switch it to private in GitHub settings. |
-| Benefit | Protects unreleased design, future source code and personal references in the research material. |
-| Risk and cost | Copies already taken by others cannot be recalled. Check the storage limits of the plan. |
-| Alternative | Stay public and remove sensitive files. They would remain in the Git history. |
-| Recommendation | **Approve before anything new is pushed.** |
+Accepted by the Founder, who will change the setting. Still public when last checked on 2026-12-23.
 
 ### F-03: Protagonist identity and consent
 
 | | |
 |---|---|
-| Current state | The feasibility PDF and the foundation documents disagree on whether the protagonists are fictional. |
-| Proposal | Confirm fully fictional characters, or obtain written consent from any real person whose name, likeness, voice or story is used. |
-| Benefit | Removes a legal and personal risk before writing or art starts. |
-| Risk and cost | Changing names or appearance later means redoing art, voice and script. |
-| Recommendation | **Decide before Stage B.** Stage 0 uses anonymous placeholder characters, so it is not blocked. |
+| Current state | Answered by the Founder on 2026-12-23. Story work may use both names. |
+| Still needed | Written consent before any likeness, photo, scan or voice is used, and before a public trailer or release. It should cover the name, appearance, voice, the story role, commercial release and how to withdraw. |
+| Until then | Fictional appearance, no photographs, no real voice. |
 
 ### F-04: Who controls the horse when the player is Ishi?
 
@@ -106,4 +80,4 @@ The seven foundation documents still carry the status "Draft, awaiting Founder a
 | Item | Reason |
 |---|---|
 | Blueprint rule that cuts the two-rider horse to a single rider if the prototype fails | The shared horse is a protected requirement. A failure goes to the Founder instead. |
-| Blueprint features that need UE 5.7 to 5.9 | Not in UE 5.6. Listed in `docs/AAA_RESEARCH.md`. |
+| Blueprint features that need UE 5.5 to 5.9 | Not in UE 5.4. Listed in `docs/AAA_RESEARCH.md`. |

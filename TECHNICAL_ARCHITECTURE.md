@@ -11,7 +11,7 @@ version control, testing, security and production infrastructure.
 ```
 
 ```
-The project uses Unreal Engine 5.6 and Blender 5.2.5 LTS (Founder decision D-001). Specific patches, plugins and
+The project uses Unreal Engine 5.4.4 and Blender 5.2.5 LTS (Founder decisions D-006 and D-001). Specific patches, plugins and
 integrations will still need compatibility testing before we lock them. Unreal
 Engine +3
 ```
@@ -625,7 +625,7 @@ Examples:
 
 - `| Category | Technology | Status | |---|---|---|` 
 
-- `| Game Engine | Unreal Engine 5.6 | Founder decision D-001 |` 
+- `| Game Engine | Unreal Engine 5.4.4 | Founder decision D-006 |` 
 
 - `| Engine Fallback | None approved | Needs a Founder decision |` 
 
@@ -694,7 +694,7 @@ Examples:
 ```
 
 ```
-The project engine is Unreal Engine 5.6 (Founder decision D-001, 23 December 2026).
+The project engine is Unreal Engine 5.4.4 (Founder decision D-006, 23 December 2026).
 ```
 
 ```
@@ -702,12 +702,12 @@ The research PDFs recommend UE 5.9. The Founder decision supersedes them.
 ```
 
 ```
-Features the research describes as new in UE 5.7, 5.8 or 5.9 are not available in
-UE 5.6 and must not be designed around.
+Features the research describes as new in UE 5.5 or later are not available in
+UE 5.4 and must not be designed around.
 ```
 
 ```
-UE 5.6 must still pass Stage 0 on the development PC.
+UE 5.4.4 must still pass Stage 0 on the development PC.
 ```
 
 ```
@@ -718,7 +718,7 @@ Therefore:
 **Initial strategy:**
 ```
 
-- `Validate UE 5.6 during Stage 0.` 
+- `Validate UE 5.4.4 during Stage 0.` 
 
 - `Bring any proposed engine change to the Founder.` 
 
@@ -835,8 +835,8 @@ project:
   target_platform: Win64
 engine:
   name: Unreal Engine
-  version: "5.6"
-  status: founder_decided_not_yet_installed
+  version: "5.4.4"
+  status: installed
   fallback: none_approved
 art:
   name: Blender
@@ -4910,7 +4910,7 @@ It does not replace proper technical instructions or validation.
 
 ```
 Epic's official Unreal MCP first appears in UE 5.8 as an experimental plugin. It is
-not part of UE 5.6, so this project needs another integration or none.
+not part of UE 5.4, so this project needs another integration or none.
 ```
 
 ```
@@ -6361,15 +6361,15 @@ Avoid one enormous automation script that handles unrelated tasks.
 The blueprint proposes several initial skill candidates:
 ```
 
-- ``ue56-compile-and-test`` 
+- ``ue54-compile-and-test`` 
 
-- ``ue56-asset-naming-audit`` 
+- ``ue54-asset-naming-audit`` 
 
-- ``blender-ue56-batch-export`` 
+- ``blender-ue54-batch-export`` 
 
-- ``ue56-network-co-op-check`` 
+- ``ue54-network-co-op-check`` 
 
-- ``ue56-insights-profile`` 
+- ``ue54-insights-profile`` 
 
 ```
 Claude may rename, merge or replace these when better approaches are found.
@@ -6821,7 +6821,7 @@ The initial decisions requiring validation include:
 |`| ID      | Decision                     | Current Status                    |`<br>|
 |---|
 |`| ------- | ---------------------------- | --------------------------------- |`|
-|`| ADR-001 | Unreal Engine version        | UE 5.6, Founder decision D-001    |`|
+|`| ADR-001 | Unreal Engine version        | UE 5.4.4, Founder decision D-006  |`|
 |`| ADR-002 | Blender version              | 5.2.5 LTS, Founder decision D-001 |`|
 |`| ADR-003 | C++ / Blueprint division     | C++-first direction               |`|
 |`| ADR-004 | Core module architecture     | Modular architecture              |`|

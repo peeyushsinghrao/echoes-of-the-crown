@@ -7,7 +7,7 @@ Evolving knowledge for the next session. Rules are in `CLAUDE.md`, decisions in 
 - **Stage A, before Stage 0.** No game code, Unreal project or production asset exists.
 - Work is on the local branch `claude/studio-initialization`. It has not been pushed: this PC has no GitHub login, and F-02 (private repository) should come first.
 - S0-05, the Blender export checker, is done.
-- **Next action:** Founder confirms the engine (F-01), the compiler (F-09) and the private repository (F-02).
+- **Next action:** finish S0-01 (Visual Studio), then S0-02 and S0-04.
 
 ## Development PC
 
@@ -18,7 +18,7 @@ Evolving knowledge for the next session. Rules are in `CLAUDE.md`, decisions in 
 | Memory | 16 GB, about 3 GB free with Blender and Unreal open |
 | GPU | RTX 3050 Laptop, 6 GB VRAM, driver 610.74 |
 | Storage | One 512 GB NVMe drive. Free: C: 58 GB, D: 96 GB |
-| Unreal | 5.4.4 at `D:\UE_5.4`. **Do not install 5.6 (D-005).** |
+| Unreal | 5.4.4 at `D:\UE_5.4`. The project engine (D-006). Do not install 5.6 (D-005). |
 | Blender | 5.2.5 LTS in `D:\Tools & Utilities`, not on PATH |
 | Compiler | **None** |
 | Git | 2.56.1 with LFS. GitHub CLI not installed. |
@@ -32,8 +32,9 @@ C: and D: are on the same physical drive, so copying between them is not a backu
 - Call Blender by its full path, in quotes, with `--background --factory-startup --python-exit-code 1`.
 - FBX settings that kept a cube at 1.0 m on re-import into Blender: `apply_scale_options='FBX_SCALE_ALL'`, `axis_forward='-Z'`, `axis_up='Y'`, `add_leaf_bones=False`. Not yet tested in Unreal.
 - The studio skills need `.claude/docs`, `.claude/scripts` and `project.yaml` in the repository, plus `yaml-helper.sh` in the user-level `.claude/hooks` folder.
-- Epic's Unreal MCP needs UE 5.8 or later. UnrealClaude targets 5.7. Only the Flopperam local plugin lists 5.6.
-- FlowGraph 2.3 is the last release that supports UE 5.6. Pin it if FlowGraph is chosen.
+- Epic's Unreal MCP needs UE 5.8 or later. UnrealClaude targets 5.7. The Flopperam plugin needs 5.5. None of them work with this project's 5.4.4, so use editor Python.
+- FlowGraph 2.1 is the last release that supports UE 5.4. Pin it if FlowGraph is chosen.
+- UE 5.4 blocks MSVC 14.39 and prefers 14.38. Do not assume the newest Visual Studio compiler works.
 - The six shared ChatGPT links open but report "Details could not be loaded".
 
 ## Where things go
@@ -53,7 +54,7 @@ C: and D: are on the same physical drive, so copying between them is not a backu
 
 | Risk | Level | Response |
 |---|---|---|
-| Engine version unconfirmed and no compiler | Blocker | F-01, F-09 |
+| No in-editor MetaHuman Creator in UE 5.4 | High | Decide how heroes are made at the Stage 0 gate |
 | 16 GB RAM and 6 GB VRAM are below Epic's recommendation | Critical | Measure in S0-07 before choosing Lumen, Nanite or a target spec |
 | Scope is large for one person. The blueprint estimates 2,940 to 6,950 hours. | Critical | Stage gates, and real measurements from Stage 0 |
 | Public repository | High | F-02 |
@@ -61,12 +62,11 @@ C: and D: are on the same physical drive, so copying between them is not a backu
 | No backup, one physical drive | High | S0-03, S0-19 |
 | Two-rider horse over the network | High | S0-14 |
 | Co-op added late | High | Networking comes before combat in Stage 0 |
-| UE 5.6 lacks features the research relies on | Medium | `docs/AAA_RESEARCH.md` lists them |
-| Previous conversations are unavailable | Medium | Founder exports the text files |
+| UE 5.4 lacks features the research relies on | Medium | `docs/AAA_RESEARCH.md` lists them |
 
 ## Session log
 
-**2026-12-23, engine.** The Founder said not to install UE 5.6. Checked that the installed 5.4.4 covers the Stage 0 prototypes. The foundation documents still say 5.6 until F-01 is answered.
+**2026-12-23, engine.** The Founder said not to install UE 5.6. Checked that the installed 5.4.4 covers the Stage 0 prototypes. The Founder then confirmed 5.4.4 as the project engine (D-006).
 
 **2026-12-23, S0-05.** Built and tested `Tools/Blender/export_batch.py`. UE 5.6, the compiler and the GitHub login were still missing, and the repository was still public.
 
