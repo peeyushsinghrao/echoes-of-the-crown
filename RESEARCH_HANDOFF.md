@@ -10,11 +10,9 @@ You are Manager 2 of Echoes of the Crown, under `CLAUDE.md`. This file tells you
 ## 1. What the Founder wants
 
 1. You understand all the research done here.
-2. **First**, study how the best AAA games work, in depth.
-3. **Then** show the Founder what you learned and **ask for permission** before production starts again.
-4. After permission, continue the game using this research, aiming for the highest quality we can reach.
-
-The Founder's words were: reverse engineer the AAA games first, using https://github.com/morluto/rea.git, then start production again "with my permission". Section 5 explains how to do this, including one part that is not to be done.
+2. The reverse-engineering study of the AAA games is **already done**. The Founder did it separately with Gemini in Antigravity and will attach the report. **Do not do that study again.**
+3. You read that report together with this research, show the Founder the combined plan and **ask for permission** before production starts again.
+4. After permission, continue the game using all of it, aiming for the highest quality we can reach.
 
 Speak to the Founder in plain, simple English. Lead with the answer. Say clearly what is verified and what is not.
 
@@ -105,81 +103,24 @@ All of this is on the branch `claude/bold-shannon-muwu4g` of the project's GitHu
 | **Team and money** | File 10 assumes 3 people, 12 months and $150,000 to $250,000 | Not our situation and not approved. **No spending, hiring, trademark filing or subscriptions without the Founder** |
 | **Places and story beats** | File 10 invents places such as a "Sunken Keep" | Ideas only. The story is not approved |
 
-## 5. PHASE 1: study the AAA games (do this first)
+## 5. PHASE 1: read the Founder's reverse-engineering report
 
-### What is not to be done
-Do **not** decompile, unpack, dump memory from or extract files from commercial games, and do not bypass their protection. That applies to REA and to any other tool.
+The Founder will attach it. The cloud research session has **not** seen it, so nothing in this file describes or confirms what it says.
 
-- REA's own disclaimer says the project does not support bypassing DRM or anti-cheat, or "copying proprietary software or reproducing its protected code and assets".
-- Commercial game licences commonly forbid it.
-- `CLAUDE.md` says not to copy another game's protected characters, assets, story, music or distinctive expression.
-- It would not give us what we need. Machine code does not explain why a fight feels good, and code or assets taken from another game could stop us releasing ours.
-
-If the Founder asks why, explain this simply and offer the method below.
-
-### Method A: measure the games from the outside (the main work)
-This is the legitimate way to reverse engineer *how a game plays*.
-
-1. Ask which games the Founder owns on this computer. Resident Evil is installed. Do not buy anything.
-2. The Founder plays and records. Use 60 frames per second or higher, fixed graphics settings, and a visible controller or key overlay if possible. No memory tools and no mods. Do not record online play with other people.
-3. Record short clips, 20 to 90 seconds, one action each. Save them outside the Git repository.
-4. Split the clips into frames with `ffmpeg` and measure them.
-5. Repeat each measurement at least five times. Report the range, not one number.
-6. For games the Founder does not own, use developer talks, official videos and short public clips. Mark those results as weaker.
-
-**Clips to record for each game**
-| Area | Record | Measure |
-|---|---|---|
-| Movement | Walk, run, sprint, stop, turn around | Frames from input to first movement, time to full speed, time to stop |
-| Stairs and slopes | Up and down slowly and fast, stop halfway, turn | Does the camera or body bounce? Where do the feet land? |
-| Camera | Open area, corridor, corner, fight, talk | Hero height as % of the screen, position on screen, time to move between views |
-| Attack | Each basic attack on one enemy | Frames before the hit, during it and after it; length of the freeze on impact |
-| Defence | Dodge and parry, early to late | Which timings succeed, how the game shows success |
-| Group fight | Three or more enemies | How many are present and how many attack at once |
-| Boss | Full fight | Phases, warning time before attacks, length of openings |
-| Companion | Travel, fight, narrow path | Distance, position, blocking, helping, talking |
-| Horse | Mount, ride, turn, stop, dismount | Times, camera, rider movement |
-| Detail | Mud, water, grass, clothes, light | What reacts to the player |
-
-**Games, by what they teach**
-| System | Study first | Then |
-|---|---|---|
-| Movement, stairs, camera | Resident Evil (installed), The Last of Us Part II | Uncharted 4, Red Dead Redemption 2 |
-| Melee combat, groups | God of War (2018), Ghost of Tsushima | Sekiro, Elden Ring, Black Myth: Wukong |
-| Bosses | God of War, Sekiro | Elden Ring, Shadow of the Colossus |
-| Companion | The Last of Us, God of War | A Plague Tale: Requiem, Resident Evil 5 |
-| Horse | Red Dead Redemption 2, Ghost of Tsushima | Shadow of the Colossus, Kingdom Come: Deliverance 2 |
-| Two heroes, co-op | It Takes Two, Split Fiction | Uncharted: The Lost Legacy |
-| Story and mood | The Last of Us, Lost Legacy | Alan Wake 2, Hellblade |
-| Small-team quality | Hellblade, Expedition 33 | A Plague Tale: Requiem |
-
-**Write one sheet per game** in `research_notes/game_studies/<game>.md`:
-measurements with clip name and time | how the system seems to work | why it works | weak points | the principle we take | our own original version | cost | a test with pass or fail.
-
-### Method B: use REA where it is allowed
-REA (https://github.com/morluto/rea, MIT licence) lets an agent inspect programs. We read its README and disclaimer. **We did not audit its code, install it or run it.** Before installing:
-- Follow the checks in `CLAUDE.md` section 10. Setup changes the agent's configuration and can offer to install other tools, so show the Founder what it will change and get approval.
-- Never run it with permission checks turned off.
-
-Good uses:
-- **Our own packaged game:** check what was included, look for missing or unexpected files, and investigate crashes.
-- Open-source programs and software whose owner or licence allows this kind of analysis.
-
-For learning how professional systems are built, **readable source is better than decompiled code**: Epic's Lyra and Game Animation Sample, the Unreal Engine source (through an Epic-linked GitHub account), and the open repositories in the prompt file. Respect each licence.
-
-### Finish Phase 1
-Work in waves so it does not go on forever:
-- **Wave 1:** movement, stairs and camera; melee combat; horse. Use the games the Founder owns.
-- **Wave 2:** companion, bosses, group fights.
-- **Wave 3:** story, detail, sound, interface.
-
-After Wave 1, show the Founder the results and ask: finish all the game studies first, or start building while the studies continue? Our advice is to build alongside, because our prototypes teach us more than reading.
+1. If it is not attached yet, ask for it. Do not start your own reverse engineering, and do not install REA.
+2. Read all of it. List which games and systems it covers.
+3. For each important finding, note how it was obtained: measured, seen in footage, read somewhere, or guessed.
+4. Compare it with the research here. Where they disagree, show both and say which you trust more and why.
+5. Turn the useful findings into principles, target values to test and our own original designs.
+6. Treat it as RESEARCHED, not APPROVED, like every other report.
+7. **Use its lessons, not another game's material.** If it contains code, assets, story or dialogue taken from a commercial game, do not put that in our project or repository. Tell the Founder which parts you left out. `CLAUDE.md` requires this, and it protects our release.
+8. Save a short summary with the lessons in `research_notes/`.
 
 ## 6. PHASE 2: get permission
 
 **Do not change the game before the Founder says yes.** Inspecting and reading the project is fine. Prepare one short message in plain English with:
 1. What state the Unreal project is really in: engine version, what works, what is broken, last changes.
-2. The ten most useful lessons from Phase 1, with evidence.
+2. The ten most useful lessons from the reverse-engineering report and this research, with evidence.
 3. The decisions below that still need an answer.
 4. What you want to build first, how you will test it, and an honest time estimate.
 5. A clear question: "Do I have your permission to start production again with this plan?"
@@ -244,11 +185,11 @@ The Founder hopes this research will make the game AAA. Do not promise that.
 
 ## 9. Your first reply to the Founder
 
-After reading this file, the main report and the two reviews, and inspecting the project **without changing it**, reply with:
+After reading this file, the main report, the two reviews and the attached reverse-engineering report, and inspecting the project **without changing it**, reply with:
 1. "I have read the research" and a five-line summary.
 2. The real state of the project, including the engine version and the stairs problem.
 3. Anything here that conflicts with what you and the Founder already decided.
-4. Which games they own, and the first three clips you want recorded, with exact instructions.
+4. Whether you have the reverse-engineering report. If yes, its main lessons and anything that conflicts with this research. If no, ask for it.
 5. What you need from them next.
 
 Then wait for their answer.
