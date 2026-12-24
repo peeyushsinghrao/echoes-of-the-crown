@@ -1,0 +1,15 @@
+# Settings read by the Claude-Code-Game-Studios skills. Schema: .claude/docs/effects-map.md
+# Engine: Founder decision D-006. Details in docs/engine-reference/unreal/VERSION.md.
+schema_version: 1
+
+framework:
+  version: 1.3.0
+
+modes:
+  # guided = Claude proceeds on minor decisions and asks the Founder about major ones.
+  automation: guided
+
+engine:
+  name: Unreal
+  version: 5.4.4
+  language: C++

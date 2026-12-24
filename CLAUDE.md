@@ -707,11 +707,11 @@ permissions and externally exposed services.
 # `### Unreal Engine` 
 
 ```
-UE 5.9 is the proposed target baseline.
+UE 5.4.4 is the project engine (Founder decision D-006, 23 December 2026).
 ```
 
 ```
-UE 5.8.4 is the proposed fallback.
+No fallback version is approved. Any other version needs a Founder decision.
 ```
 
 ```
@@ -733,7 +733,7 @@ Do not lock the engine until Stage 0 verifies:
 # `### Blender` 
 
 ```
-Blender 5.2 is the proposed asset-production baseline.
+Blender 5.2.5 LTS is the project version (Founder decision D-001).
 ```
 
 ```
